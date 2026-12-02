@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המפתח לפיתוח</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, inviting, a builder who wants your idea
+   IDEA: a code editor that turns an idea into a working build
+   PICTURE: live editor typing idea→build→deliver, pixel name, over running code
+   COLOUR and TYPE: night navy, cyan→violet→pink neon, unlock green; Rubik + JetBrains Mono
+   LAYOUT: hero (text + editor), service grid, 4 steps, about, idea form */
+:root{color-scheme:dark;--bg:#060818;--bg2:#0b0f2a;--ink:#e9f1ff;--mute:#9aa6c8;--c1:#00e5ff;--c2:#aa50ff;--c3:#ff5ac8;--ok:#3cff8c;--line:rgba(120,150,255,.18);--card:rgba(12,16,44,.72)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Rubik,system-ui,sans-serif;overflow-x:clip}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(6,8,24,.35),rgba(6,8,24,.88) 70%)}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit}
+.grad{background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:rgba(6,8,24,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:19px}
+.brand b{font-family:"JetBrains Mono",monospace;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+nav a{text-decoration:none;color:var(--mute);padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--c1)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:12px}
+h3{font-size:20px;font-weight:700}
+.lead{color:var(--mute);font-size:clamp(17px,1.6vw,20px);max-width:36ch;margin:18px 0 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;border:0;font:700 17px Rubik,sans-serif;color:#05061a;background:linear-gradient(90deg,var(--c1),var(--c2));cursor:pointer;text-decoration:none;box-shadow:0 0 28px rgba(0,229,255,.35)}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:calc(100vh - 70px)}
+.ed{position:relative;border-radius:22px;background:rgba(7,10,30,.82);border:1px solid rgba(0,229,255,.28);box-shadow:0 0 50px rgba(170,80,255,.22),inset 0 0 0 1px rgba(255,255,255,.03);overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);direction:ltr}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f6d}.bar i:nth-child(2){background:#ffc14d}.bar i:nth-child(3){background:#3cff8c}
+.bar span{margin-left:12px;font:500 13px "JetBrains Mono",monospace;color:var(--mute);padding:4px 12px;border-radius:8px;background:rgba(255,255,255,.05)}
+.code{margin:0;padding:20px 22px;min-height:258px;font:500 clamp(13px,1.35vw,15.5px)/1.75 "JetBrains Mono",monospace;color:#cfe3ff;white-space:pre-wrap;text-align:left}
+.code .n{color:#3b4675;user-select:none}.code .k{color:#c38bff}.code .f{color:#00e5ff}.code .s{color:#ff8ad8}.code .c{color:#4f8f84}.code .ok{color:var(--ok);text-shadow:0 0 10px rgba(60,255,140,.6)}
+.code .cur{display:inline-block;width:.55em;height:1.1em;vertical-align:-.2em;background:var(--c1);animation:blink 1s steps(1) infinite}
+.foot{display:flex;justify-content:space-between;gap:10px;padding:8px 16px;font:500 12px "JetBrains Mono",monospace;color:var(--mute);border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
+#stat.done{color:var(--ok)}
+.ed .pixwrap{margin:6px auto 18px}
+.pix{width:min(100%,460px);height:auto;image-rendering:pixelated;filter:drop-shadow(3px 0 rgba(255,90,200,.75)) drop-shadow(-3px 0 rgba(0,229,255,.75))}
+.pixwrap{position:relative;width:min(100%,460px)}
+.pixwrap::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 4px,rgba(6,8,24,.35) 4px 5px);pointer-events:none}
+@keyframes blink{50%{opacity:0}}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(6px);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.5)}
+.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(170,80,255,.18));border:1px solid rgba(0,229,255,.35)}
+.ic svg{width:28px;height:28px;stroke:var(--c1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--mute);margin:8px 0 0}
+.sub{color:var(--mute);max-width:60ch;margin:0}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:28px;counter-reset:s}
+.step{position:relative;padding:24px 22px 22px;border-radius:18px;border:1px dashed rgba(170,80,255,.45);background:rgba(8,11,32,.6)}
+.step b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:700 19px "JetBrains Mono",monospace;color:#05061a;background:linear-gradient(135deg,var(--c1),var(--c2));margin-bottom:14px}
+.step h3{font-size:19px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about p{margin:0 0 14px;color:#cdd7f2}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(12,16,44,.8);font-size:15px}
+
+/* form */
+.formwrap{border-radius:28px;padding:clamp(24px,4vw,52px);background:linear-gradient(160deg,rgba(14,18,52,.9),rgba(8,10,30,.9));border:1px solid rgba(0,229,255,.3);box-shadow:0 0 60px rgba(170,80,255,.18)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:26px}
+label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--mute)}
+.full{grid-column:1/-1}
+input,textarea,select{font:16px Rubik,sans-serif;color:var(--ink);background:rgba(4,6,20,.8);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px}
+textarea{min-height:160px;resize:vertical}
+.hp{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;inset-inline-start:0}
+.status{grid-column:1/-1;margin:0;min-height:1.6em;font-weight:500}
+.status.ok{color:var(--ok)}.status.err{color:var(--c3)}
+footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero .ed{order:-1}.about{grid-template-columns:1fr}}
+@media(max-width:600px){nav{display:none}form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas><div class="veil"></div>
+
+<header>
+  <a class="brand" href="#top"><b class="grad">&lt;/&gt;</b> המפתח לפיתוח</a>
+  <nav aria-label="ניווט">
+    <a href="#services">מה אפשר לבנות</a>
+    <a href="#how">איך זה עובד</a>
+    <a href="#about">עליי</a>
+    <a href="#idea">שלח רעיון</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="band hero">
+    <div>
+      <h1>יש לך רעיון?<br><span class="grad">בוא נהפוך אותו לפיתוח.</span></h1>
+      <p class="lead">מערכות חכמות, אוטומציות וכלים מותאמים אישית, מהרעיון ועד מוצר שעובד.</p>
+      <a class="btn" href="#idea">שלח לי את הרעיון שלך ←</a>
+    </div>
+    <div class="ed" aria-label="חלון קוד שהופך רעיון לפרויקט">
+      <div class="bar"><i></i><i></i><i></i><span>idea.js</span></div>
+      <pre class="code" id="code" dir="ltr"></pre>
+      <div class="foot" dir="ltr"><span id="stat">● building...</span><span>UTF-8 · JavaScript</span></div>
+      <div class="pixwrap"><canvas class="pix" id="pix" width="150" height="26" aria-label="המפתח לפיתוח"></canvas></div>
+    </div>
+  </section>
+
+  <section class="band" id="services">
+    <h2>מה אפשר <span class="grad">לבנות יחד</span></h2>
+    <p class="sub">כמה מהדברים שאני יודע להפוך מרעיון למערכת עובדת:</p>
+    <div class="grid">
+      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M15 3a6 6 0 0 1 6 6M15 7a2 2 0 0 1 2 2"/></svg></div>
+        <h3>מערכת טלפונית חכמה</h3><p>קו טלפוני מבוסס בינה מלאכותית לעסק, לארגון או לקהילה, שמנהל שיחה, עונה ומבצע פעולות.</p></article>
+      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 10h.01M15 10h.01M9.5 14h5M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <h3>עוזר AI מותאם אישית</h3><p>שילוב מודלי שפה מתקדמים בתהליכי עבודה, כולל בניית סקילים וסוכנים ייעודיים.</p></article>
+      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg></div>
+        <h3>אוטומציות וחיבורים בין מערכות</h3><p>שרתים, ממשקי API ותהליכים אוטומטיים, שחוסכים עבודה ידנית ומחברים את הכלים שלך.</p></article>
+      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7z"/></svg></div>
+        <h3>תוסף דפדפן לפי צורך</h3><p>כלי שעושה בדיוק את מה שחסר לך בדפדפן, ומותאם גם לגלישה מסוננת.</p></article>
+      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 14l-2 2 2 2M16 14l2 2-2 2M13 13l-2 6"/></svg></div>
+        <h3>כלי רשת ואפליקציה ייעודית</h3><p>אפליקציית רשת לניהול, מיפוי או ארגון מידע, שנבנית סביב הצורך שלך.</p></article>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <h2>איך <span class="grad">זה עובד</span></h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>שולחים רעיון</h3><p class="sub">מספרים לי מה אתם מדמיינים, גם אם זה רק בכמה מילים.</p></div>
+      <div class="step"><b>2</b><h3>נבדוק יחד אם ואיך זה אפשרי</h3><p class="sub">חושבים על הדרך הנכונה לבנות את זה.</p></div>
+      <div class="step"><b>3</b><h3>פיתוח ובדיקות</h3><p class="sub">בונים, בודקים ומשפרים עד שזה עובד כמו שצריך.</p></div>
+      <div class="step"><b>4</b><h3>מסירה</h3><p class="sub">הכלי מוכן ועובר לידיים שלכם.</p></div>
+    </div>
+  </section>
+
+  <section class="band about" id="about">
+    <div>
+      <h2>קצת <span class="grad">עליי</span></h2>
+      <p>אני מתכנן ומפתח מערכות שמשלבות בינה מלאכותית, תשתיות ענן וממשקי תקשורת לכדי פתרון אחד שלם, מהרעיון ועד מוצר שעובד בשטח.</p>
+      <p>אני מפתח בעזרת כלי AI מתקדמים, וכך הופך רעיונות למערכות עובדות במהירות ובגמישות. ההתמחות שלי היא להנגיש טכנולוגיה מתקדמת לכל אדם, גם למי שאין לו גישה למחשב או לסמארטפון.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px">תחומי פעילות</h3>
+      <div class="chips">
+        <span>מערכות IVR מבוססות בינה מלאכותית</span>
+        <span>ארכיטקטורת שרתים ואינטגרציית API</span>
+        <span>פיתוח עם סוכני AI ובניית סקילים</span>
+        <span>מחקר קושחה וחומרה במכשירים ניידים</span>
+        <span>תוספי דפדפן וכלי עבודה</span>
+        <span>אפליקציות ופתרונות לפי דרישה</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="idea">
+    <div class="formwrap">
+      <h2>אז מה הרעיון שלך?<br><span class="grad">בוא נהפוך אותו למציאות.</span></h2>
+      <p class="sub">ספר לי מה אתה מדמיין, ואחזור אליך במייל.</p>
+      <form id="f" novalidate>
+        <label>שם<input name="name" id="name" autocomplete="name" required></label>
+        <label>מייל<input name="email" id="email" type="email" autocomplete="email" required dir="ltr"></label>
+        <label>טלפון (לא חובה)<input name="phone" id="phone" type="tel" autocomplete="tel" dir="ltr"></label>
+        <label>לאיזה תחום הרעיון קשור?
+          <select name="topic" id="topic">
+            <option>עוד לא יודע</option>
+            <option>מערכת טלפונית חכמה</option>
+            <option>עוזר AI מותאם אישית</option>
+            <option>אוטומציות וחיבורים בין מערכות</option>
+            <option>תוסף דפדפן</option>
+            <option>כלי רשת או אפליקציה</option>
+          </select></label>
+        <label class="full">ספר לי על הרעיון<textarea name="idea" id="ideaTxt" required placeholder="מה הבעיה, מה היית רוצה שיקרה, ולמי זה מיועד..."></textarea></label>
+        <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="full"><button class="btn" type="submit" id="send">שלח רעיון</button></div>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 המפתח לפיתוח · נבנה עם קוד, רעיונות והרבה סקרנות</footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- running code background ---- */
+const cv = document.getElementById('rain'), cx = cv.getContext('2d');
+const KW = ['const','let','function','return','if','await','async','import','class','new','try'];
+const ID = ['key','dev','build','token','data','node','stream','hash','server','config','cache','socket','ai','compile','idea'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function line(){
+  const r=Math.random(), a=pick(ID), b=pick(ID), c=pick(ID), ind='    '.repeat(Math.floor(Math.random()*3));
+  if(r<.25) return [ind,[pick(KW),1],[` ${a} = ${b}.${c}(0x${Math.floor(Math.random()*65535).toString(16).toUpperCase()});`,0]];
+  if(r<.45) return [ind,['function',1],[` ${a}(${b}, ${c}) {`,0]];
+  if(r<.6)  return [ind,['if',1],[` (${a}.${b} == null) { ${c}++; }`,0]];
+  if(r<.72) return [ind,[Array.from({length:4},()=>Math.floor(Math.random()*256).toString(2).padStart(8,'0')).join(' '),2]];
+  if(r<.85) return [ind,['await',1],[` ${a}.connect('${b}:${1000+Math.floor(Math.random()*9000)}');`,0]];
+  return [ind,['// '+a+' '+b+' '+c,2]];
+}
+const COL=['rgba(60,170,200,.38)','rgba(150,95,230,.42)','rgba(50,130,120,.36)'];
+let lines=[], LH=22, off=0, W=0, H=0;
+function size(){ const d=devicePixelRatio||1; W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; cx.setTransform(d,0,0,d,0,0);
+  const need=Math.ceil(H/LH)+2; while(lines.length<need) lines.push(line()); }
+function draw(){
+  cx.clearRect(0,0,W,H); cx.font='500 14px "JetBrains Mono", monospace'; cx.textBaseline='top'; cx.direction='ltr'; cx.textAlign='left';
+  for(let i=0;i<lines.length;i++){
+    const y=i*LH-off; let x=W-18-0; // draw LTR text from left
+    let px=18; const [ind,...segs]=lines[i];
+    cx.fillStyle='rgba(60,70,120,.35)'; cx.fillText(String(i%999+1).padStart(3,'0'),px,y); px+=44+ind.length*8.4;
+    for(const [t,k] of segs){ cx.fillStyle=COL[k]; cx.fillText(t,px,y); px+=cx.measureText(t).width; }
+  }
+}
+function tick(){ off+=0.6; if(off>=LH){ off-=LH; lines.shift(); lines.push(line()); } draw(); requestAnimationFrame(tick); }
+addEventListener('resize',size); size(); draw(); if(!reduce) requestAnimationFrame(tick);
+
+/* ---- editor typing animation ---- */
+const codeEl=document.getElementById('code'), stat=document.getElementById('stat');
+const L=[
+ [['c','// idea → product']],
+ [['k','const '],['','idea = '],['k','await '],['f','you'],['','.'],['f','share'],['','();']],
+ [['k','const '],['','plan = '],['f','design'],['','(idea);']],
+ [['k','const '],['','app  = '],['f','build'],['','(plan, '],['s',"'ai'"],['',');']],
+ [['k','await '],['f','test'],['','(app);']],
+ [['f','deliver'],['','(app); '],['ok','// ✓ ready']]
+];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function paint(li,ci,cursor){
+  let h='';
+  for(let i=0;i<=li&&i<L.length;i++){
+    let left=i<li?Infinity:ci, row='';
+    for(const [cls,t] of L[i]){ if(left<=0) break; const part=t.slice(0,left); left-=t.length; row+=cls?`<span class="${cls}">${esc(part)}</span>`:esc(part); }
+    h+=`<span class="n">${String(i+1).padStart(2,' ')}  </span>${row}${i===li&&cursor?'<span class="cur"></span>':''}\n`;
+  }
+  codeEl.innerHTML=h;
+}
+const len=i=>L[i].reduce((a,[,t])=>a+t.length,0);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function cycle(){
+  for(;;){
+    stat.className=''; stat.textContent='● building...'; typeTo(0);
+    for(let i=0;i<L.length;i++){
+      for(let c=0;c<=len(i);c++){ paint(i,c,true); await wait(i===0?18:34); }
+      typeTo(Math.round((i+1)/L.length*12)); await wait(160);
+    }
+    stat.className='done'; stat.textContent='✓ build succeeded';
+    await wait(3200); eraseAll(); await wait(900);
+  }
+}
+/* pixel name, typed with the code */
+const PX=document.getElementById('pix'), pc=PX.getContext('2d'), NAME='המפתח לפיתוח';
+let shown=0, target=0, typing=null;
+function renderName(){
+  pc.clearRect(0,0,PX.width,PX.height);
+  pc.font='800 18px Rubik'; pc.direction='rtl'; pc.textAlign='right'; pc.textBaseline='middle';
+  const txt=NAME.slice(0,shown), full=pc.measureText(NAME).width, right=PX.width/2+full/2;
+  const g=pc.createLinearGradient(0,0,PX.width,0); g.addColorStop(0,'#ffffff'); g.addColorStop(1,'#c8f0ff');
+  pc.fillStyle=g; pc.fillText(txt,right,14);
+  const w=pc.measureText(txt).width;
+  if(Date.now()%800<450){ pc.fillStyle='#00e5ff'; pc.fillRect(right-w-7,6,4,16); }
+  const id=pc.getImageData(0,0,PX.width,PX.height), d=id.data;
+  for(let i=3;i<d.length;i+=4) d[i]=d[i]>110?255:0;
+  pc.putImageData(id,0,0);
+}
+function typeTo(n){ target=n; }
+function eraseAll(){ target=0; }
+setInterval(()=>{ if(shown<target) shown++; else if(shown>target) shown--; renderName(); },70);
+
+document.fonts.load('800 18px Rubik').finally(()=>{ renderName(); if(reduce){ paint(L.length-1,999,false); stat.className='done'; stat.textContent='✓ build succeeded'; shown=target=12; } else cycle(); });
+
+/* ---- idea form: sent straight to email ---- */
+const f=document.getElementById('f'), st=document.getElementById('status'), btn=document.getElementById('send');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('name')||!v('ideaTxt')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){
+    st.className='status err'; st.textContent='נא למלא שם, מייל תקין ותיאור של הרעיון.'; return;
+  }
+  if(f._honey.value) return;
+  btn.disabled=true; btn.textContent='שולח...'; st.className='status'; st.textContent='';
+  try{
+    const to=atob('bW9jLmxpYW1nQDk0NjJuYW1oY2Fu').split('').reverse().join('');
+    const res=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({'שם':v('name'),'מייל':v('email'),'טלפון':v('phone'),'תחום':v('topic'),'הרעיון':v('ideaTxt'),
+        _subject:'רעיון חדש מהאתר: '+v('topic'),_replyto:v('email'),_template:'table',_captcha:'false'})});
+    const j=await res.json().catch(()=>({}));
+    if(!res.ok||j.success==='false'||j.success===false) throw new Error();
+    f.reset(); st.className='status ok'; st.textContent='הרעיון נשלח! אחזור אליך במייל בהקדם.';
+  }catch(_){
+    st.className='status err'; st.textContent='השליחה לא הצליחה כרגע. נסה שוב בעוד רגע.';
+  }finally{ btn.disabled=false; btn.textContent='שלח רעיון'; }
+});
+}
+</script>
+</body>
+</html>
