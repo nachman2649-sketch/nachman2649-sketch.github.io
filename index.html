@@ -472,7 +472,7 @@ const CMDS={
   contact:()=>CMDS.idea(),
   date:()=>{ const d=new Date(); let h=''; try{ h=new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).format(d); }catch(_){} return [h?'תאריך עברי: '+h:'', 'תאריך לועזי: '+d.toLocaleDateString('he-IL')].filter(Boolean); },
   whoami:()=>['guest — ואולי בקרוב: מישהו עם רעיון מעולה'],
-  sudo:()=>['nice try. permission denied.'],
+  sudo:()=>['🔒 nice try 😏 permission denied.'],
   clear:()=>{ termLines=[]; return null; },
   exit:()=>{ termMode=false; termLines=[]; codeEl.innerHTML=''; cycle(); return null; }
 };
