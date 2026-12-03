@@ -332,14 +332,6 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
         <div class="keys" id="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>*</span><span>0</span><span>#</span></div>
       </div>
       <div>
-        <div class="flow" id="flow" aria-hidden="true">
-          <div class="node"><b><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></b>טלפון</div>
-          <div class="pipe"><i></i><i></i><i></i></div>
-          <div class="node"><b><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></b>שרת בענן</div>
-          <div class="pipe"><i></i><i></i><i></i></div>
-          <div class="node"><b><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z"/></svg></b>מודל AI</div>
-        </div>
-        <div class="flow-lbl" id="flbl"></div>
         <div class="chat" id="chat" aria-live="polite"></div>
         <p class="note">הדגמה להמחשה בלבד.</p>
       </div>
@@ -423,6 +415,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
             <option>אוטומציות וחיבורים בין מערכות</option>
             <option>תוסף דפדפן</option>
             <option>כלי רשת או אפליקציה</option>
+            <option>משהו אחר</option>
           </select></label>
         <label class="full">ספר לי על הרעיון<textarea name="idea" id="ideaTxt" required placeholder="מה הבעיה, מה היית רוצה שיקרה, ולמי זה מיועד..."></textarea></label>
         <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -639,8 +632,8 @@ const SCRIPT=[
   ['a','הסוכן פעיל. כל הזמנה חדשה תירשם אוטומטית, הלקוח יקבל אישור מיידי, ואני אצלצל אליך על כל הזמנה חריגה.']
 ];
 let speaking=false, secs=0, callOn=false;
-const flow=document.getElementById('flow'), flbl=document.getElementById('flbl'), phoneEl=document.getElementById('phone'), clk=document.getElementById('clk');
-const setFlow=(m,l)=>{ flow.className='flow'+(m?' '+m:''); flbl.textContent=l||''; };
+const phoneEl=document.getElementById('phone'), clk=document.getElementById('clk');
+const setFlow=()=>{};
 const tickClock=()=>{ const d=new Date(); clk.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }; tickClock(); setInterval(tickClock,30000);
 setInterval(()=>{ phoneEl.classList.toggle('talk',speaking); wav.querySelectorAll('i').forEach(b=>b.style.height=(speaking?5+Math.random()*22:5)+'px'); },120);
 setInterval(()=>{ if(callOn){ secs++; ctm.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0'); } },1000);
@@ -671,7 +664,8 @@ const BQ={
        ['סוכן AI','סוכן AI אוטונומי שפועל בענן ומנוהל בשיחה טלפונית','סוכן חכם שעובד בשבילי','סוכן AI בשליטה מהטלפון'],
        ['אוטומציה בין מערכות','שכבת אוטומציה שמחברת בין מערכות באמצעות ממשקי API ושרתי ענן','אוטומציה שחוסכת עבודה ידנית','אוטומציות וחיבורים בין מערכות'],
        ['תוסף לדפדפן','תוסף דפדפן ייעודי שמבצע עיבוד ישירות בצד הלקוח','תוסף לדפדפן','תוסף דפדפן'],
-       ['אפליקציית רשת','אפליקציית רשת מותאמת אישית, רספונסיבית ומאובטחת','אתר או אפליקציה','כלי רשת או אפליקציה']],
+       ['אפליקציית רשת','אפליקציית רשת מותאמת אישית, רספונסיבית ומאובטחת','אתר או אפליקציה','כלי רשת או אפליקציה'],
+       ['משהו אחר','פתרון טכנולוגי ייעודי שנבנה סביב צורך ייחודי','רעיון משלי (אפרט בהמשך)','משהו אחר']],
  aud:[['לעצמי','לשימוש אישי','בשבילי'],['לעסק','לעסק, עם דגש על חיסכון בזמן ושיפור השירות ללקוחות','לעסק שלי'],['לארגון או קהילה','לארגון או לקהילה, בהיקף של משתמשים רבים','לארגון או לקהילה']],
  feat:[['לענות לשאלות','מענה אוטומטי וחכם לשאלות','עונה לשאלות'],['תזכורות והתראות','שליחת תזכורות והתראות יזומות','שולח תזכורות'],['לקרוא ולסכם מיילים','קריאה, סינון וסיכום של מיילים','מסכם מיילים'],
        ['לנהל הזמנות ופניות','ניהול ומעקב אחר הזמנות ופניות','מנהל הזמנות ופניות'],['לחבר בין כלים קיימים','אינטגרציה עם הכלים והמערכות הקיימים','מתחבר לכלים שכבר יש לי'],['לעבוד מטלפון כשר','נגישות מלאה גם מטלפון כשר, ללא צורך בסמארטפון','עובד גם מטלפון כשר']]
