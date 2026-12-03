@@ -272,9 +272,12 @@ body.th-gold{--c1:#ffd166;--c2:#4d7cff;--c3:#ffe8a3}
 body.th-rose{--c1:#ff7ad9;--c2:#9b5cff;--c3:#ffb3e6}
 .hdr-r{display:flex;align-items:center;gap:14px}
 .pal{position:relative}
-.pal>button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(12,16,44,.8);cursor:pointer;display:grid;place-items:center}
-.pal>button i{width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--c1),var(--c2),var(--c3),var(--c1));box-shadow:0 0 10px var(--c1)}
-.pal-pop{position:absolute;top:50px;inset-inline-end:0;display:none;gap:8px;padding:10px;border-radius:14px;border:1px solid var(--line);background:rgba(8,11,32,.97);box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:30}
+.tools{display:flex;align-items:center;gap:8px;margin-inline-start:6px}
+.lang{height:30px;min-width:38px;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:rgba(12,16,44,.8);color:var(--ink);font:700 12px "JetBrains Mono",monospace;cursor:pointer}
+.lang:hover,.pal>button:hover{border-color:var(--c1)}
+.pal>button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:rgba(12,16,44,.8);cursor:pointer;display:grid;place-items:center}
+.pal>button i{width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--c1),var(--c2),var(--c3),var(--c1));box-shadow:0 0 10px var(--c1)}
+.pal-pop{position:absolute;top:40px;inset-inline-end:0;display:none;gap:8px;padding:10px;border-radius:14px;border:1px solid var(--line);background:rgba(8,11,32,.97);box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:30}
 .pal.open .pal-pop{display:flex}
 .pal-pop button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer}
 .pal-pop button[aria-pressed=true]{border-color:#fff}
@@ -304,10 +307,15 @@ body.th-rose{--c1:#ff7ad9;--c2:#9b5cff;--c3:#ffb3e6}
 .cb-f input{flex:1;min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(4,6,20,.9);color:var(--ink);font:16px Rubik,sans-serif}
 .cb-f button{width:44px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#05061a;font-size:18px;cursor:pointer}
 @media(max-width:600px){#cb{right:10px;bottom:84px;width:calc(100vw - 20px)}}
+.lblrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mic{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid rgba(0,229,255,.45);background:rgba(0,229,255,.08);color:var(--c1);font:500 14px Rubik,sans-serif;cursor:pointer}
+.mic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mic.rec{background:rgba(255,90,110,.18);border-color:#ff5a6e;color:#ff8a98;animation:recp 1.2s ease-in-out infinite}
+@keyframes recp{50%{box-shadow:0 0 0 6px rgba(255,90,110,.15)}}
 footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 
 @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero .ed{order:-1}.about{grid-template-columns:1fr}}
-@media(max-width:600px){nav{display:none}form{grid-template-columns:1fr}}
+@media(max-width:600px){nav{display:none}.hdr-r{gap:8px}form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -319,14 +327,6 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
 <header>
   <a class="brand" href="#top"><b class="grad">&lt;/&gt;</b> המפתח לפיתוח</a>
   <div class="hdr-r">
-  <div class="pal" id="pal"><button type="button" aria-label="בחירת צבעים" aria-expanded="false"><i></i></button>
-    <div class="pal-pop" role="group" aria-label="ערכות צבע">
-      <button type="button" data-th="" aria-label="ניאון" style="background:conic-gradient(#00e5ff,#aa50ff,#ff5ac8,#00e5ff)"></button>
-      <button type="button" data-th="th-sunset" aria-label="שקיעה" style="background:conic-gradient(#ff9a3c,#ff3c6e,#ffd23c,#ff9a3c)"></button>
-      <button type="button" data-th="th-ocean" aria-label="אוקיינוס" style="background:conic-gradient(#3cc8ff,#3c6eff,#7cf0ff,#3cc8ff)"></button>
-      <button type="button" data-th="th-gold" aria-label="זהב" style="background:conic-gradient(#ffd166,#4d7cff,#ffe8a3,#ffd166)"></button>
-      <button type="button" data-th="th-rose" aria-label="ורוד" style="background:conic-gradient(#ff7ad9,#9b5cff,#ffb3e6,#ff7ad9)"></button>
-    </div></div>
   <nav aria-label="ניווט">
     <a href="#services">מה אפשר לבנות</a>
     <a href="#demo">הדגמה</a>
@@ -336,6 +336,16 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
     <a href="#faq">שאלות</a>
     <a href="#idea">שלח רעיון</a>
   </nav>
+  <div class="tools"><button type="button" class="lang" id="langBtn" aria-label="החלפת שפה">EN</button>
+  <div class="pal" id="pal"><button type="button" aria-label="בחירת צבעים" aria-expanded="false"><i></i></button>
+    <div class="pal-pop" role="group" aria-label="ערכות צבע">
+      <button type="button" data-th="" aria-label="ניאון" style="background:conic-gradient(#00e5ff,#aa50ff,#ff5ac8,#00e5ff)"></button>
+      <button type="button" data-th="th-sunset" aria-label="שקיעה" style="background:conic-gradient(#ff9a3c,#ff3c6e,#ffd23c,#ff9a3c)"></button>
+      <button type="button" data-th="th-ocean" aria-label="אוקיינוס" style="background:conic-gradient(#3cc8ff,#3c6eff,#7cf0ff,#3cc8ff)"></button>
+      <button type="button" data-th="th-gold" aria-label="זהב" style="background:conic-gradient(#ffd166,#4d7cff,#ffe8a3,#ffd166)"></button>
+      <button type="button" data-th="th-rose" aria-label="ורוד" style="background:conic-gradient(#ff7ad9,#9b5cff,#ffb3e6,#ff7ad9)"></button>
+    </div></div>
+  </div>
   </div>
 </header>
 
@@ -385,7 +395,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
     <h2>ככה זה <span class="grad">נשמע בטלפון</span></h2>
     <p class="sub">מנהלים סוכן AI בשיחת טלפון: הוא קורא, מסכם, עונה ופועל בשבילך. בלי אפליקציה ובלי מסך חכם.</p>
     <div class="demo">
-      <div class="phone" id="phone" aria-hidden="true">
+      <div class="phone" id="phoneMock" aria-hidden="true">
         <div class="scr">
           <div class="sbar"><span class="sig"><i style="height:3px"></i><i style="height:5px"></i><i style="height:7px"></i><i style="height:10px"></i></span><span id="clk">--:--</span><span class="bat"><i></i></span></div>
           <div class="ava"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V5"/><path d="M9.5 12.5h.01M14.5 12.5h.01M10 15.5h4"/></svg></div>
@@ -471,19 +481,20 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
         <label>טלפון (לא חובה)<input name="phone" id="phone" type="tel" autocomplete="tel" dir="ltr"></label>
         <label>לאיזה תחום הרעיון קשור?
           <select name="topic" id="topic">
-            <option>עוד לא יודע</option>
-            <option>מערכת טלפונית חכמה</option>
-            <option>עוזר AI מותאם אישית</option>
-            <option>סוכן AI בשליטה מהטלפון</option>
-            <option>אוטומציות וחיבורים בין מערכות</option>
-            <option>תוסף דפדפן</option>
-            <option>כלי רשת או אפליקציה</option>
-            <option>משהו אחר</option>
+            <option value="עוד לא יודע">עוד לא יודע</option>
+            <option value="מערכת טלפונית חכמה">מערכת טלפונית חכמה</option>
+            <option value="עוזר AI מותאם אישית">עוזר AI מותאם אישית</option>
+            <option value="סוכן AI בשליטה מהטלפון">סוכן AI בשליטה מהטלפון</option>
+            <option value="אוטומציות וחיבורים בין מערכות">אוטומציות וחיבורים בין מערכות</option>
+            <option value="תוסף דפדפן">תוסף דפדפן</option>
+            <option value="כלי רשת או אפליקציה">כלי רשת או אפליקציה</option>
+            <option value="משהו אחר">משהו אחר</option>
           </select></label>
-        <label class="full">ספר לי על הרעיון<textarea name="idea" id="ideaTxt" required placeholder="מה הבעיה, מה היית רוצה שיקרה, ולמי זה מיועד..."></textarea></label>
+        <label class="full"><span class="lblrow">ספר לי על הרעיון <button type="button" class="mic" id="mic" hidden><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micTxt">הקלט בקול</span></button></span><textarea name="idea" id="ideaTxt" required placeholder="מה הבעיה, מה היית רוצה שיקרה, ולמי זה מיועד..."></textarea></label>
         <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="full"><button class="btn" type="submit" id="send">שלח רעיון</button></div>
         <p class="status" id="status" role="status"></p>
+        <div class="full" id="fallback" hidden><a class="btn" id="mailBtn" href="#">שלח במייל במקום</a></div>
       </form>
     </div>
   </section>
@@ -590,11 +601,11 @@ setInterval(()=>{ if(shown<target) shown++; else if(shown>target) shown--; rende
 document.fonts.load('800 18px Rubik').finally(()=>{ renderName(); if(reduce){ paint(L.length-1,999,false); stat.className='done'; stat.textContent='✓ build succeeded'; shown=target=12; } else cycle(); });
 
 /* ---- rotating word in the headline ---- */
-const rot=document.getElementById('rot'), WORDS=['לפיתוח','למערכת','לאוטומציה','למציאות'];
+const rot=document.getElementById('rot'), WORDS_HE=['לפיתוח','למערכת','לאוטומציה','למציאות'], WORDS_EN=['into code','into a system','into automation','into reality'];
 if(!reduce){ let wi=0;
   (async function loop(){ for(;;){ await wait(2600);
-    const w=WORDS[wi]; for(let k=w.length;k>=0;k--){ rot.textContent=w.slice(0,k); await wait(45); }
-    wi=(wi+1)%WORDS.length; const n=WORDS[wi]; for(let k=1;k<=n.length;k++){ rot.textContent=n.slice(0,k); await wait(85); }
+    const W2=lang==='en'?WORDS_EN:WORDS_HE; const w=rot.textContent; for(let k=w.length;k>=0;k--){ if((lang==='en')!==(W2===WORDS_EN)) break; rot.textContent=w.slice(0,k); await wait(45); }
+    wi=(wi+1)%W2.length; const n=W2[wi]; for(let k=1;k<=n.length;k++){ if((lang==='en')!==(W2===WORDS_EN)) break; rot.textContent=n.slice(0,k); await wait(85); }
   }})();
 }
 
@@ -637,7 +648,7 @@ let termLines=[];
 function drawTerm(){
   codeEl.innerHTML=termLines.slice(-11).map(([c,t])=>`<span class="${c}">${esc(t)}</span>`).join('');
 }
-tin.addEventListener('focus',()=>{ if(!termMode){ termMode=true; stat.className='done'; stat.textContent='● terminal mode'; termLines=[['tc','// welcome! type help (או: עזרה)']]; drawTerm(); typeTo(12); }});
+tin.addEventListener('focus',()=>{ if(!termMode){ termMode=true; stat.className='done'; stat.textContent='● terminal mode'; termLines=[['tc',tr('// welcome! type help (או: עזרה)','// welcome! type help')]]; drawTerm(); typeTo(12); }});
 tin.addEventListener('keydown',e=>{
   if(e.key!=='Enter') return;
   const raw=tin.value.trim(); tin.value=''; if(!raw) return;
@@ -693,7 +704,7 @@ if(reduce||seen) intro.remove(); else setTimeout(()=>{ intro.classList.add('gone
 const chat=document.getElementById('chat'), wav=document.getElementById('wav'), ctm=document.getElementById('ctm'), cst=document.getElementById('cst'), keys=[...document.querySelectorAll('#keys span')];
 for(let i=0;i<9;i++) wav.appendChild(document.createElement('i'));
 let hebDate=''; try{ hebDate=new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',month:'long'}).format(new Date()); }catch(_){}
-const SCRIPT=[
+const SCRIPT_HE=[
   ['u','תעבור על המיילים שנכנסו היום ותגיד לי רק מה דחוף.'],
   ['a','עברתי על 14 מיילים חדשים. שניים דחופים: הצעת מחיר שמחכה לאישור עד הצהריים, ובקשה להזיז את הפגישה של יום שלישי. לטפל בהם?'],
   ['u','תאשר את ההצעה, ותציע להם לדחות את הפגישה לרביעי בעשר.'],
@@ -701,31 +712,39 @@ const SCRIPT=[
   ['u','ותפעיל את הסוכן שעוקב אחרי הזמנות חדשות.'],
   ['a','הסוכן פעיל. כל הזמנה חדשה תירשם אוטומטית, הלקוח יקבל אישור מיידי, ואני אצלצל אליך על כל הזמנה חריגה.']
 ];
+const SCRIPT_EN=[
+  ['u','Go through today\'s emails and tell me only what\'s urgent.'],
+  ['a','I went through 14 new emails. Two are urgent: a price quote awaiting approval by noon, and a request to move Tuesday\'s meeting. Shall I handle them?'],
+  ['u','Approve the quote, and suggest moving the meeting to Wednesday at ten.'],
+  ['a','Done. I approved the quote and proposed Wednesday at ten. I\'ll update you as soon as they reply.'],
+  ['u','And start the agent that tracks new orders.'],
+  ['a','The agent is live. Every new order will be logged automatically, the customer gets instant confirmation, and I\'ll call you about any unusual order.']
+];
 let speaking=false, secs=0, callOn=false;
-const phoneEl=document.getElementById('phone'), clk=document.getElementById('clk');
+const phoneEl=document.getElementById('phoneMock'), clk=document.getElementById('clk');
 const setFlow=()=>{};
 const tickClock=()=>{ const d=new Date(); clk.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }; tickClock(); setInterval(tickClock,30000);
 setInterval(()=>{ phoneEl.classList.toggle('talk',speaking); wav.querySelectorAll('i').forEach(b=>b.style.height=(speaking?5+Math.random()*22:5)+'px'); },120);
 setInterval(()=>{ if(callOn){ secs++; ctm.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0'); } },1000);
-function bubble(who,html){ const m=document.createElement('div'); m.className='msg '+who; m.innerHTML=`<small>${who==='u'?'אתה':'סוכן AI'}</small>`+html; chat.appendChild(m); requestAnimationFrame(()=>m.classList.add('in')); return m; }
+function bubble(who,html){ const m=document.createElement('div'); m.className='msg '+who; m.innerHTML=`<small>${who==='u'?tr('אתה','You'):tr('סוכן AI','AI agent')}</small>`+html; chat.appendChild(m); requestAnimationFrame(()=>m.classList.add('in')); return m; }
 async function runDemo(){
   for(;;){
-    chat.innerHTML=''; secs=0; ctm.textContent='00:00'; cst.textContent='מחייג...'; callOn=false;
-    await wait(1200); callOn=true; cst.textContent='בשיחה';
+    chat.innerHTML=''; secs=0; ctm.textContent='00:00'; cst.textContent=tr('מחייג...','Dialing...'); callOn=false;
+    await wait(1200); callOn=true; cst.textContent=tr('בשיחה','In call');
     for(const k of [0,4]){ keys[k].classList.add('hit'); await wait(250); keys[k].classList.remove('hit'); await wait(150); }
-    for(const [who,text] of SCRIPT){
-      if(who==='a'){ const t=bubble('a','<span class="dots"><i></i><i></i><i></i></span>'); cst.textContent='חושב...'; setFlow('up','speech-to-text → LLM → actions'); await wait(1300);
-        speaking=true; cst.textContent='מקריא תשובה'; setFlow('down','LLM → text-to-speech → phone');
-        const words=text.split(' '); t.innerHTML='<small>סוכן AI</small><span></span>'; const sp=t.querySelector('span');
+    for(const [who,text] of (lang==='en'?SCRIPT_EN:SCRIPT_HE)){
+      if(who==='a'){ const t=bubble('a','<span class="dots"><i></i><i></i><i></i></span>'); cst.textContent=tr('חושב...','Thinking...'); setFlow('up','speech-to-text → LLM → actions'); await wait(1300);
+        speaking=true; cst.textContent=tr('מקריא תשובה','Speaking'); setFlow('down','LLM → text-to-speech → phone');
+        const words=text.split(' '); t.innerHTML=`<small>${tr('סוכן AI','AI agent')}</small><span></span>`; const sp=t.querySelector('span');
         for(let w=1;w<=words.length;w++){ sp.textContent=words.slice(0,w).join(' '); await wait(110); }
-        await wait(900); speaking=false; cst.textContent='בשיחה'; setFlow('',''); }
-      else { cst.textContent='מקשיב...'; speaking=true; setFlow('up','voice → server'); bubble('u',esc(text)); await wait(1200+text.length*22); speaking=false; setFlow('',''); }
+        await wait(900); speaking=false; cst.textContent=tr('בשיחה','In call'); setFlow('',''); }
+      else { cst.textContent=tr('מקשיב...','Listening...'); speaking=true; setFlow('up','voice → server'); bubble('u',esc(text)); await wait(1200+text.length*22); speaking=false; setFlow('',''); }
       await wait(500);
     }
-    cst.textContent='השיחה הסתיימה'; callOn=false; await wait(3500);
+    cst.textContent=tr('השיחה הסתיימה','Call ended'); callOn=false; await wait(3500);
   }
 }
-if(reduce){ SCRIPT.forEach(([w,t])=>bubble(w,esc(t)).classList.add('in')); cst.textContent='בשיחה'; }
+if(reduce){ SCRIPT_HE.forEach(([w,t])=>bubble(w,esc(t)).classList.add('in')); cst.textContent=tr('בשיחה','In call'); }
 else { const dio=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ dio.disconnect(); runDemo(); } },{threshold:.3}); dio.observe(document.getElementById('demo')); }
 
 /* ---- idea builder ---- */
@@ -739,6 +758,11 @@ const BQ={
  aud:[['לעצמי','לשימוש אישי','בשבילי'],['לעסק','לעסק, עם דגש על חיסכון בזמן ושיפור השירות ללקוחות','לעסק שלי'],['לארגון או קהילה','לארגון או לקהילה, בהיקף של משתמשים רבים','לארגון או לקהילה']],
  feat:[['לענות לשאלות','מענה אוטומטי וחכם לשאלות','עונה לשאלות'],['תזכורות והתראות','שליחת תזכורות והתראות יזומות','שולח תזכורות'],['לקרוא ולסכם מיילים','קריאה, סינון וסיכום של מיילים','מסכם מיילים'],
        ['לנהל הזמנות ופניות','ניהול ומעקב אחר הזמנות ופניות','מנהל הזמנות ופניות'],['לחבר בין כלים קיימים','אינטגרציה עם הכלים והמערכות הקיימים','מתחבר לכלים שכבר יש לי'],['לעבוד מטלפון כשר','נגישות מלאה גם מטלפון כשר, ללא צורך בסמארטפון','עובד גם מטלפון כשר']]
+};
+const BQE={
+ type:[['a smart AI-powered IVR phone system with speech recognition and spoken answers','a smart phone line'],['an autonomous cloud AI agent managed by phone call','a smart agent'],['an automation layer connecting systems through APIs and cloud servers','an automation that saves manual work'],['a dedicated browser extension that processes everything client-side','a browser extension'],['a custom, responsive and secure web application','a website or app'],['a dedicated technology solution built around a unique need','my own idea (details to follow)']],
+ aud:[['for personal use','for me'],['for a business, focused on saving time and improving customer service','for my business'],['for an organization or community with many users','for an organization or community']],
+ feat:[['smart automatic answers','answers questions'],['proactive reminders and alerts','sends reminders'],['reading, filtering and summarizing emails','summarizes emails'],['managing and tracking orders and requests','manages orders and requests'],['integration with existing tools and systems','connects to the tools I already use'],['full access from a basic phone, no smartphone needed','works from a basic phone']]
 };
 const pick2={type:null,aud:null,feat:new Set()};
 document.querySelectorAll('.chips2').forEach(box=>{
@@ -754,6 +778,11 @@ function buildIdea(){
   const bp=document.getElementById('bPro'), bs=document.getElementById('bSim'), bt=document.getElementById('bSend');
   if(pick2.type===null){ return; }
   const T=BQ.type[pick2.type], A=pick2.aud!==null?BQ.aud[pick2.aud]:null, F=[...pick2.feat].sort().map(i=>BQ.feat[i]);
+  if(lang==='en'){ const TE=BQE.type[pick2.type], AE=pick2.aud!==null?BQE.aud[pick2.aud]:null, FE=[...pick2.feat].sort().map(i=>BQE.feat[i]);
+    const jn=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+    let pro='Development of '+TE[0]+(AE?', '+AE[0]:'')+'.'; if(FE.length) pro+=' It will include '+jn(FE.map(f=>f[0]))+'.'; pro+=' The solution will be built on a modern cloud-based architecture, focused on ease of use, reliability and room to grow.';
+    let sim=TE[1][0].toUpperCase()+TE[1].slice(1)+(AE?' '+AE[1]:'')+(FE.length?', that '+jn(FE.map(f=>f[1])):'')+'.';
+    built={pro,sim}; bp.textContent=pro; bs.textContent=sim; bt.disabled=false; return; }
   let pro=`פיתוח ${T[1]}`+(A?`, ${A[1]}`:'')+'.';
   if(F.length) pro+=` המערכת תכלול ${joinHe(F.map(f=>f[1]))}.`;
   pro+=' הפתרון ייבנה בארכיטקטורה מודרנית ומבוססת ענן, עם דגש על פשטות שימוש, אמינות ויכולת להתרחב בעתיד.';
@@ -762,9 +791,9 @@ function buildIdea(){
 }
 document.getElementById('bSend').addEventListener('click',()=>{
   if(!built.pro) return;
-  document.getElementById('ideaTxt').value=`${built.sim}\n\nבשפה מקצועית:\n${built.pro}`;
+  document.getElementById('ideaTxt').value=`${built.sim}\n\n${tr('בשפה מקצועית:','Professional version:')}\n${built.pro}`;
   const sel=document.getElementById('topic'); const want=BQ.type[pick2.type][3];
-  [...sel.options].forEach(o=>{ if(o.text===want) sel.value=o.value||o.text; });
+  sel.value=want;
   go('idea'); setTimeout(()=>document.getElementById('name').focus({preventScroll:true}),800);
 });
 
@@ -793,6 +822,27 @@ function hackerMode(on){
 CMDS.matrix=()=>hackerMode(!document.body.classList.contains('hacker'));
 CMDS.hack=CMDS.matrix; ALIAS['האקר']='matrix'; ALIAS['מטריקס']='matrix';
 
+const EN={"המפתח לפיתוח": "HaMafteach LePituach", "בחירת צבעים": "Choose colors", "ערכות צבע": "Color themes", "ניאון": "Neon", "שקיעה": "Sunset", "אוקיינוס": "Ocean", "זהב": "Gold", "ורוד": "Pink", "ניווט": "Navigation", "מה אפשר לבנות": "What I build", "הדגמה": "Demo", "איך זה עובד": "How it works", "עליי": "About", "בנה רעיון": "Idea builder", "שאלות": "FAQ", "שלח רעיון": "Send an idea", "יש לך רעיון?": "Got an idea?", "בוא נהפוך אותו": "Let's turn it", "מערכות חכמות, אוטומציות וכלים מותאמים אישית, מהרעיון ועד מוצר שעובד.": "Smart systems, automations and custom tools, from the first idea to a working product.", "שלח לי את הרעיון שלך ←": "Send me your idea →", "חלון קוד שהופך רעיון לפרויקט": "Code window turning an idea into a project", "type help ← נסה להקליד": "try typing: help", "טרמינל: הקלד פקודה": "Terminal: type a command", "מה אפשר": "What we can", "לבנות יחד": "build together", "כמה מהדברים שאני יודע להפוך מרעיון למערכת עובדת:": "Some of the things I can turn from an idea into a working system:", "מערכת טלפונית חכמה": "Smart phone system", "קו טלפוני מבוסס בינה מלאכותית לעסק, לארגון או לקהילה, שמנהל שיחה, עונה ומבצע פעולות.": "An AI-powered phone line for a business, organization or community that holds a conversation, answers and takes action.", "זיהוי דיבור והקראת תשובות בקול": "Speech recognition and spoken answers", "תפריטים ושלוחות חכמות": "Smart menus and extensions", "התראות ותזכורות יזומות": "Proactive alerts and reminders", "עוזר AI מותאם אישית": "Custom AI assistant", "שילוב מודלי שפה מתקדמים בתהליכי עבודה, כולל בניית סקילים וסוכנים ייעודיים.": "Bringing advanced language models into your workflows, including custom skills and dedicated agents.", "חיבור למודלי השפה המובילים": "Connected to leading language models", "סקילים והנחיות מותאמות לצורך שלך": "Skills and instructions tailored to you", "זיכרון שיחה והמשכיות": "Conversation memory and continuity", "סוכני AI בשליטה מהטלפון": "Phone-controlled AI agents", "סוכן חכם שעובד בשבילך ברקע, מבצע משימות ועונה בשמך, ואתה מנהל אותו בשיחת טלפון פשוטה.": "A smart agent that works for you in the background, completes tasks and replies on your behalf, managed with a simple phone call.", "סוכנים שפועלים בענן מסביב לשעון": "Cloud agents running around the clock", "שליטה ומעקב בשיחה טלפונית, גם מטלפון כשר": "Control and updates by phone call, even from a basic phone", "מענה אוטומטי וביצוע משימות": "Automatic replies and task execution", "אוטומציות וחיבורים בין מערכות": "Automations and system integrations", "שרתים, ממשקי API ותהליכים אוטומטיים, שחוסכים עבודה ידנית ומחברים את הכלים שלך.": "Servers, APIs and automated processes that save manual work and connect your tools.", "שרתי ענן קלים, בלי מחשב שצריך להשאיר דולק": "Lightweight cloud servers, no computer left running", "חיבור API בין שירותים שונים": "API connections between services", "עדכון ופריסה אוטומטיים": "Automatic updates and deployment", "תוסף דפדפן לפי צורך": "Custom browser extension", "כלי שעושה בדיוק את מה שחסר לך בדפדפן, ומותאם גם לגלישה מסוננת.": "A tool that does exactly what your browser is missing, including on filtered internet.", "עיבוד מדיה ישירות בדפדפן": "Media processing right in the browser", "עובד בלי שרת חיצוני": "Works without an external server", "אייקון ועיצוב משלך": "Your own icon and design", "כלי רשת ואפליקציה ייעודית": "Web tools and dedicated apps", "אפליקציית רשת לניהול, מיפוי או ארגון מידע, שנבנית סביב הצורך שלך.": "A web app for managing, mapping or organizing information, built around your needs.", "ממשק בעברית שמותאם גם לנייד": "Hebrew or English interface, mobile-ready", "מפות, טבלאות וניהול נתונים": "Maps, tables and data management", "פרסום ברשת בכתובת משלך": "Published online at your own address", "ככה זה": "This is how it", "נשמע בטלפון": "sounds on the phone", "מנהלים סוכן AI בשיחת טלפון: הוא קורא, מסכם, עונה ופועל בשבילך. בלי אפליקציה ובלי מסך חכם.": "Manage an AI agent with a phone call: it reads, summarizes, replies and acts for you. No app, no smartphone.", "סוכן AI": "AI agent", "מחייג...": "Dialing...", "הדגמה להמחשה בלבד.": "Illustrative demo only.", "איך": "How", "זה עובד": "it works", "שולחים רעיון": "Send an idea", "מספרים לי מה אתם מדמיינים, גם אם זה רק בכמה מילים.": "Tell me what you have in mind, even in just a few words.", "נבדוק יחד אם ואיך זה אפשרי": "We check together if and how it's possible", "חושבים על הדרך הנכונה לבנות את זה.": "We figure out the right way to build it.", "פיתוח ובדיקות": "Build and test", "בונים, בודקים ומשפרים עד שזה עובד כמו שצריך.": "Building, testing and improving until it works right.", "מסירה": "Delivery", "הכלי מוכן ועובר לידיים שלכם.": "The tool is ready and in your hands.", "קצת": "A bit", "אני מתכנן ומפתח מערכות שמשלבות בינה מלאכותית, תשתיות ענן וממשקי תקשורת לכדי פתרון אחד שלם, מהרעיון ועד מוצר שעובד בשטח.": "I design and build systems that combine artificial intelligence, cloud infrastructure and communication interfaces into one complete solution, from the idea to a product that works in the real world.", "אני מפתח בעזרת כלי AI מתקדמים, וכך הופך רעיונות למערכות עובדות במהירות ובגמישות. ההתמחות שלי היא להנגיש טכנולוגיה מתקדמת לכל אדם, גם למי שאין לו גישה למחשב או לסמארטפון.": "I develop with advanced AI tools, turning ideas into working systems quickly and flexibly. My specialty is making advanced technology accessible to everyone, including people without a computer or smartphone.", "תחומי פעילות": "Areas of work", "מערכות IVR מבוססות בינה מלאכותית": "AI-powered IVR systems", "ארכיטקטורת שרתים ואינטגרציית API": "Server architecture and API integration", "פיתוח עם סוכני AI ובניית סקילים": "Development with AI agents and skills", "מחקר קושחה וחומרה במכשירים ניידים": "Firmware and hardware research on mobile devices", "תוספי דפדפן וכלי עבודה": "Browser extensions and tools", "בניית סוכני AI ושליטה בהם מהטלפון": "Building AI agents controlled by phone", "אפליקציות ופתרונות לפי דרישה": "Custom apps and solutions", "בנה את": "Build", "הרעיון שלך": "your idea", "לא בטוח איך לנסח? בחר כמה אפשרויות, והרעיון ייכתב בשבילך.": "Not sure how to put it? Pick a few options and your idea will be written for you.", "מה תרצה לבנות?": "What would you like to build?", "אוטומציה בין מערכות": "System automation", "תוסף לדפדפן": "Browser extension", "אפליקציית רשת": "Web app", "משהו אחר": "Something else", "למי זה מיועד?": "Who is it for?", "לעצמי": "Myself", "לעסק": "A business", "לארגון או קהילה": "An organization or community", "מה זה צריך לעשות?": "What should it do?", "לענות לשאלות": "Answer questions", "תזכורות והתראות": "Reminders and alerts", "לקרוא ולסכם מיילים": "Read and summarize emails", "לנהל הזמנות ופניות": "Manage orders and requests", "לחבר בין כלים קיימים": "Connect existing tools", "לעבוד מטלפון כשר": "Work from a basic phone", "// בשפה מקצועית": "// professional version", "בחר אפשרויות, והתיאור יופיע כאן...": "Pick options and the description will appear here...", "// בקצרה ובפשטות": "// short and simple", "שלח את הרעיון הזה ←": "Send this idea →", "נפוצות": "questions", "אני לא מבין בטכנולוגיה. אפשר בכל זאת לפנות?": "I'm not technical. Can I still reach out?", "בהחלט. מספיק לתאר במילים פשוטות מה הבעיה ומה היית רוצה שיקרה. את החלק הטכני נחשוב יחד.": "Absolutely. Just describe the problem and what you'd like to happen in simple words. We'll work out the technical side together.", "מה קורה אחרי שאני שולח רעיון?": "What happens after I send an idea?", "הרעיון מגיע ישירות אליי. אני קורא אותו, חוזר אליך במייל, ונבדוק יחד אם ואיך אפשר לבנות אותו.": "Your idea comes straight to me. I read it, get back to you by email, and we check together if and how it can be built.", "כמה זה עולה?": "How much does it cost?", "זה תלוי בהיקף ובמורכבות. אחרי שנבין את הרעיון אפשר לדבר על זה, בלי התחייבות מראש.": "It depends on the scope and complexity. Once we understand the idea we can talk about it, with no upfront commitment.", "כמה זמן לוקח לבנות?": "How long does it take?", "תלוי במה שבונים. כלי פשוט יכול להיות מוכן מהר, ומערכת מורכבת לוקחת יותר זמן. נדע להעריך אחרי שנבין את הרעיון.": "It depends on what we build. A simple tool can be ready quickly; a complex system takes longer. We'll estimate once we understand the idea.", "הרעיון שלי יתפרסם באתר?": "Will my idea be published on the site?", "לא. הטופס שולח את הרעיון ישירות למייל שלי, והוא לא מופיע בשום מקום באתר.": "No. The form sends your idea straight to my email, and it doesn't appear anywhere on the site.", "אז מה הרעיון שלך?": "So, what's your idea?", "בוא נהפוך אותו למציאות.": "Let's make it real.", "ספר לי מה אתה מדמיין, ואחזור אליך במייל.": "Tell me what you have in mind and I'll get back to you by email.", "שם": "Name", "מייל": "Email", "טלפון (לא חובה)": "Phone (optional)", "לאיזה תחום הרעיון קשור?": "What area is it related to?", "עוד לא יודע": "Not sure yet", "סוכן AI בשליטה מהטלפון": "Phone-controlled AI agent", "תוסף דפדפן": "Browser extension", "כלי רשת או אפליקציה": "Web tool or app", "ספר לי על הרעיון": "Tell me about the idea", "מה הבעיה, מה היית רוצה שיקרה, ולמי זה מיועד...": "What's the problem, what would you like to happen, and who is it for...", "חזרה לראש העמוד": "Back to top", "פתיחת צ'אט עם העוזר": "Open chat with the assistant", "צ'אט עם העוזר": "Chat with the assistant", "העוזר של המפתח לפיתוח": "Site assistant", "עוזר אוטומטי · זמין עכשיו": "Automated assistant · online now", "סגירה": "Close", "כתוב שאלה...": "Type a question...", "הודעה לעוזר": "Message to the assistant", "שליחה": "Send", "הרעיון התקבל!": "Idea received!", "אחזור אליך במייל בהקדם": "I'll get back to you by email soon", "© 2026 המפתח לפיתוח · נבנה עם קוד, רעיונות והרבה סקרנות": "© 2026 HaMafteach LePituach · built with code, ideas and lots of curiosity", "הקלט בקול": "Dictate by voice", "מקשיב... דבר עכשיו": "Listening... speak now", "שלח במייל במקום": "Send by email instead", "החלפת שפה": "Switch language"};
+var lang='he'; try{ if(localStorage.getItem('lang')==='en') lang='en'; }catch(_){}
+function tr(he,en){ return lang==='en'?en:he; }
+const textNodes=[]; const attrNodes=[];
+document.querySelectorAll('body *').forEach(e=>{
+  if(['SCRIPT','STYLE','CANVAS'].includes(e.tagName)||e.closest('svg,#code,.stack,#chat,#cbm')) return;
+  for(const n of e.childNodes){ if(n.nodeType===3){ const k=n.textContent.trim(); if(EN[k]) textNodes.push([n,n.textContent,k]); } }
+  ['placeholder','aria-label'].forEach(a=>{ const v=e.getAttribute(a); if(v&&EN[v]) attrNodes.push([e,a,v]); });
+});
+function applyLang(){
+  document.documentElement.lang=lang; document.documentElement.dir=lang==='en'?'ltr':'rtl';
+  textNodes.forEach(([n,orig,k])=>{ n.textContent=lang==='en'?orig.replace(k,EN[k]):orig; });
+  attrNodes.forEach(([e,a,v])=>e.setAttribute(a,lang==='en'?EN[v]:v));
+  document.getElementById('langBtn').textContent=lang==='en'?'עב':'EN';
+  if(typeof rot!=='undefined' && rot){ rot.textContent=lang==='en'?'into code':'לפיתוח'; }
+  document.querySelectorAll('.chips2 button').forEach(b=>{ b.dataset.he=b.dataset.he||b.textContent; b.textContent=lang==='en'?(EN[b.dataset.he]||b.dataset.he):b.dataset.he; });
+  if(typeof buildIdea==='function' && pick2.type!==null) buildIdea();
+  if(typeof cbq!=='undefined'){ cbq.querySelectorAll('button').forEach((b,i)=>b.textContent=lang==='en'?KB[i].qe:KB[i].q); }
+}
+document.getElementById('langBtn').addEventListener('click',()=>{ lang=lang==='en'?'he':'en'; try{ localStorage.setItem('lang',lang); }catch(_){} applyLang(); });
+
 /* ---- theme picker ---- */
 const pal=document.getElementById('pal'), palBtn=pal.querySelector('button');
 const THS=['th-sunset','th-ocean','th-gold','th-rose'];
@@ -806,42 +856,57 @@ document.addEventListener('click',e=>{ if(!pal.contains(e.target)) pal.classList
 /* ---- chat assistant (scripted, no AI) ---- */
 const cb=document.getElementById('cb'), cbBtn=document.getElementById('cb-btn'), cbm=document.getElementById('cbm'), cbq=document.getElementById('cbq'), cbi=document.getElementById('cbi');
 const KB=[
- {q:'מה אפשר לבנות?',k:['לבנות','בונה','שירות','מה אתה','מה אפשר','עושה'],a:'אני בונה מערכות טלפוניות חכמות, סוכני AI שמנוהלים מהטלפון, אוטומציות בין מערכות, תוספי דפדפן ואפליקציות רשת.',go:['services','לכל השירותים']},
- {q:'כמה זה עולה?',k:['עולה','מחיר','עלות','כסף','תשלום','תקציב'],a:'זה תלוי בהיקף ובמורכבות של הרעיון. אחרי שנבין מה אתה צריך, אפשר לדבר על זה בלי שום התחייבות מראש.',go:['idea','שלח רעיון']},
- {q:'איך מתחילים?',k:['מתחיל','מתחילים','להתחיל','איך','צעד'],a:'הכי פשוט: מתארים את הרעיון בכמה מילים בטופס. לא בטוח איך לנסח? יש בונה רעיונות שכותב את זה בשבילך.',go:['build','לבונה הרעיונות']},
- {q:'זה עובד מטלפון כשר?',k:['כשר','טלפון','שיחה','קו','ivr','מקשים'],a:'כן. אחד התחומים המרכזיים שלי הוא מערכות שעובדות בשיחת טלפון רגילה, גם מטלפון כשר, בלי אפליקציה ובלי סמארטפון.',go:['demo','לראות הדגמה']},
- {q:'מה זה סוכן AI?',k:['סוכן','agent','בינה','ai','מלאכותית','gpt','קלוד'],a:'סוכן AI הוא תוכנה חכמה שפועלת בשבילך ברקע: קוראת ומסכמת מיילים, עונה, מנהלת משימות, ואפשר לנהל אותה בשיחת טלפון.',go:['demo','איך זה נשמע']},
- {q:'כמה זמן זה לוקח?',k:['זמן','מתי','מהר','ימים','שבוע'],a:'תלוי במה שבונים. כלי פשוט יכול להיות מוכן מהר, ומערכת מורכבת לוקחת יותר. נעריך את זה אחרי שנבין את הרעיון.',go:['idea','שלח רעיון']},
- {q:'תוספים לדפדפן',k:['תוסף','כרום','chrome','דפדפן','נטפרי'],a:'אני מפתח תוספי דפדפן לפי צורך, כולל עיבוד מדיה ישירות בדפדפן, ומתאים אותם גם לגלישה מסוננת.',go:['services','לפרטים']},
- {q:'איך יוצרים קשר?',k:['קשר','מייל','לפנות','דבר','לדבר','מספר'],a:'שולחים רעיון או שאלה בטופס שבתחתית העמוד, והפנייה מגיעה ישירות אליי. אחזור אליך במייל.',go:['idea','לטופס']}
+ {q:'מה אפשר לבנות?',kx:['build','service','what','do'],qe:"What can you build?",ae:"I build smart phone systems, phone-controlled AI agents, system automations, browser extensions and web apps.",ge:"See all services",k:['לבנות','בונה','שירות','מה אתה','מה אפשר','עושה'],a:'אני בונה מערכות טלפוניות חכמות, סוכני AI שמנוהלים מהטלפון, אוטומציות בין מערכות, תוספי דפדפן ואפליקציות רשת.',go:['services','לכל השירותים']},
+ {q:'כמה זה עולה?',kx:['cost','price','pay','budget'],qe:"How much does it cost?",ae:"It depends on the scope and complexity of the idea. Once we understand what you need, we can talk about it with no upfront commitment.",ge:"Send an idea",k:['עולה','מחיר','עלות','כסף','תשלום','תקציב'],a:'זה תלוי בהיקף ובמורכבות של הרעיון. אחרי שנבין מה אתה צריך, אפשר לדבר על זה בלי שום התחייבות מראש.',go:['idea','שלח רעיון']},
+ {q:'איך מתחילים?',kx:['start','begin','how'],qe:"How do I start?",ae:"Easiest way: describe your idea in a few words in the form. Not sure how to put it? The idea builder writes it for you.",ge:"Open idea builder",k:['מתחיל','מתחילים','להתחיל','איך','צעד'],a:'הכי פשוט: מתארים את הרעיון בכמה מילים בטופס. לא בטוח איך לנסח? יש בונה רעיונות שכותב את זה בשבילך.',go:['build','לבונה הרעיונות']},
+ {q:'זה עובד מטלפון כשר?',kx:['phone','call','ivr','basic'],qe:"Does it work from a basic phone?",ae:"Yes. One of my main areas is systems that work over a regular phone call, even from a basic phone, with no app and no smartphone.",ge:"See the demo",k:['כשר','טלפון','שיחה','קו','ivr','מקשים'],a:'כן. אחד התחומים המרכזיים שלי הוא מערכות שעובדות בשיחת טלפון רגילה, גם מטלפון כשר, בלי אפליקציה ובלי סמארטפון.',go:['demo','לראות הדגמה']},
+ {q:'מה זה סוכן AI?',kx:['agent','ai','gpt','claude'],qe:"What is an AI agent?",ae:"An AI agent is smart software that works for you in the background: it reads and summarizes emails, replies, manages tasks, and you can control it by phone.",ge:"How it sounds",k:['סוכן','agent','בינה','ai','מלאכותית','gpt','קלוד'],a:'סוכן AI הוא תוכנה חכמה שפועלת בשבילך ברקע: קוראת ומסכמת מיילים, עונה, מנהלת משימות, ואפשר לנהל אותה בשיחת טלפון.',go:['demo','איך זה נשמע']},
+ {q:'כמה זמן זה לוקח?',kx:['time','long','when','fast'],qe:"How long does it take?",ae:"It depends on what we build. A simple tool can be ready quickly; a complex system takes longer. We'll estimate once we understand the idea.",ge:"Send an idea",k:['זמן','מתי','מהר','ימים','שבוע'],a:'תלוי במה שבונים. כלי פשוט יכול להיות מוכן מהר, ומערכת מורכבת לוקחת יותר. נעריך את זה אחרי שנבין את הרעיון.',go:['idea','שלח רעיון']},
+ {q:'תוספים לדפדפן',kx:['extension','chrome','browser'],qe:"Browser extensions",ae:"I build browser extensions on demand, including in-browser media processing, adapted for filtered internet too.",ge:"Details",k:['תוסף','כרום','chrome','דפדפן','נטפרי'],a:'אני מפתח תוספי דפדפן לפי צורך, כולל עיבוד מדיה ישירות בדפדפן, ומתאים אותם גם לגלישה מסוננת.',go:['services','לפרטים']},
+ {q:'איך יוצרים קשר?',kx:['contact','email','reach','talk'],qe:"How do I get in touch?",ae:"Send an idea or question in the form at the bottom of the page and it comes straight to me. I'll reply by email.",ge:"Go to form",k:['קשר','מייל','לפנות','דבר','לדבר','מספר'],a:'שולחים רעיון או שאלה בטופס שבתחתית העמוד, והפנייה מגיעה ישירות אליי. אחזור אליך במייל.',go:['idea','לטופס']}
 ];
 const say=(html,cls='bot')=>{ const m=document.createElement('div'); m.className='m '+cls; m.innerHTML=html; cbm.appendChild(m); cbm.scrollTop=cbm.scrollHeight; return m; };
 function botReply(item,raw){
   const t=say('<span class="dots"><i></i><i></i><i></i></span>');
   setTimeout(()=>{
-    if(item){ t.innerHTML=esc(item.a)+(item.go?`<br><button type="button" class="lnk" data-go="${item.go[0]}">${esc(item.go[1])} ←</button>`:''); }
-    else { t.innerHTML='שאלה טובה! את זה עדיף שאענה עליה אישית. רוצה שאעביר את השאלה שלך לטופס?<br><button type="button" class="lnk" data-ask="1">כן, תעביר לטופס ←</button>'; t.dataset.q=raw; }
+    if(item){ t.innerHTML=esc(tr(item.a,item.ae))+(item.go?`<br><button type="button" class="lnk" data-go="${item.go[0]}">${esc(tr(item.go[1]+' ←',item.ge+' →'))}</button>`:''); }
+    else { t.innerHTML=tr('שאלה טובה! את זה עדיף שאענה עליה אישית. רוצה שאעביר את השאלה שלך לטופס?','Good question! That one is better answered personally. Want me to move your question to the form?')+`<br><button type="button" class="lnk" data-ask="1">${tr('כן, תעביר לטופס ←','Yes, move it to the form →')}</button>`; t.dataset.q=raw; }
     cbm.scrollTop=cbm.scrollHeight;
   },700+Math.random()*500);
 }
 function ask(text){
   if(!text) return; say(esc(text),'me');
   const low=text.toLowerCase(); let best=null,score=0;
-  KB.forEach(it=>{ const s=it.k.filter(k=>low.includes(k)).length; if(s>score){ score=s; best=it; } });
+  KB.forEach(it=>{ const s=it.k.concat(it.kx||[]).filter(k=>low.includes(k)).length; if(s>score){ score=s; best=it; } });
   botReply(best,text);
 }
-KB.forEach(it=>{ const b=document.createElement('button'); b.type='button'; b.textContent=it.q; b.addEventListener('click',()=>ask(it.q)); cbq.appendChild(b); });
+KB.forEach(it=>{ const b=document.createElement('button'); b.type='button'; b.textContent=it.q; b.addEventListener('click',()=>ask(tr(it.q,it.qe))); cbq.appendChild(b); });
 cbm.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(g){ go(g.dataset.go); if(innerWidth<700) toggleCb(false); return; }
   const a=e.target.closest('[data-ask]'); if(a){ const q=a.closest('.m').dataset.q||''; const ta=document.getElementById('ideaTxt'); ta.value=(ta.value?ta.value+'\n\n':'')+q; go('idea'); toggleCb(false); }
 });
 function toggleCb(on){ cb.classList.toggle('open',on); cbBtn.setAttribute('aria-expanded',String(on)); cbBtn.querySelector('.dot')?.remove();
-  if(on && !cbm.children.length){ say('שלום! 👋 אני העוזר האוטומטי של האתר. אפשר לבחור שאלה למטה או לכתוב לי.'); }
+  if(on && !cbm.children.length){ say(tr('שלום! 👋 אני העוזר האוטומטי של האתר. אפשר לבחור שאלה למטה או לכתוב לי.','Hi! 👋 I\'m the site\'s automated assistant. Pick a question below or type one.')); }
   if(on) setTimeout(()=>cbi.focus(),300); }
 cbBtn.addEventListener('click',()=>toggleCb(!cb.classList.contains('open')));
 document.getElementById('cb-x').addEventListener('click',()=>toggleCb(false));
 document.getElementById('cbf').addEventListener('submit',e=>{ e.preventDefault(); const v=cbi.value.trim(); cbi.value=''; ask(v); });
 addEventListener('keydown',e=>{ if(e.key==='Escape') toggleCb(false); });
+
+/* ---- voice dictation into the idea box ---- */
+{ const SR=window.SpeechRecognition||window.webkitSpeechRecognition, mic=document.getElementById('mic'), mt=document.getElementById('micTxt'), ta=document.getElementById('ideaTxt');
+  if(SR){ mic.hidden=false; let rec=null, on=false, base='';
+    mic.addEventListener('click',()=>{
+      if(on){ rec&&rec.stop(); return; }
+      rec=new SR(); rec.lang=lang==='en'?'en-US':'he-IL'; rec.continuous=true; rec.interimResults=true; base=ta.value?ta.value.trimEnd()+' ':'';
+      rec.onresult=e=>{ let txt=''; for(let i=0;i<e.results.length;i++) txt+=e.results[i][0].transcript; ta.value=base+txt; };
+      rec.onstart=()=>{ on=true; mic.classList.add('rec'); mt.textContent=tr('מקשיב... דבר עכשיו','Listening... speak now'); };
+      rec.onend=rec.onerror=()=>{ on=false; mic.classList.remove('rec'); mt.textContent=tr('הקלט בקול','Dictate by voice'); };
+      try{ rec.start(); }catch(_){}
+    });
+  }
+}
+applyLang();
 
 /* ---- idea form: sent straight to email ---- */
 const f=document.getElementById('f'), st=document.getElementById('status'), btn=document.getElementById('send');
@@ -849,22 +914,27 @@ f.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
   if(!v('name')||!v('ideaTxt')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){
-    st.className='status err'; st.textContent='נא למלא שם, מייל תקין ותיאור של הרעיון.'; return;
+    st.className='status err'; st.textContent=tr('נא למלא שם, מייל תקין ותיאור של הרעיון.','Please fill in a name, a valid email and a description of the idea.'); return;
   }
   if(f._honey.value) return;
-  btn.disabled=true; btn.textContent='שולח...'; st.className='status'; st.textContent='';
+  btn.disabled=true; btn.textContent=tr('שולח...','Sending...'); st.className='status'; st.textContent=''; document.getElementById('fallback').hidden=true;
+  const ctl=new AbortController(); const tmo=setTimeout(()=>ctl.abort(),12000);
   try{
     const to=atob('bW9jLmxpYW1nQDk0NjJuYW1oY2Fu').split('').reverse().join('');
-    const res=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',
+    const res=await fetch('https://formsubmit.co/ajax/'+to,{signal:ctl.signal,method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({'שם':v('name'),'מייל':v('email'),'טלפון':v('phone'),'תחום':v('topic'),'הרעיון':v('ideaTxt'),
         _subject:'רעיון חדש מהאתר: '+v('topic'),_replyto:v('email'),_template:'table',_captcha:'false'})});
     const j=await res.json().catch(()=>({}));
     if(!res.ok||j.success==='false'||j.success===false) throw new Error();
-    f.reset(); st.className='status ok'; st.textContent='הרעיון נשלח! אחזור אליך במייל בהקדם.'; celebrate();
+    f.reset(); st.className='status ok'; st.textContent=tr('הרעיון נשלח! אחזור אליך במייל בהקדם.','Your idea was sent! I\'ll get back to you by email soon.'); celebrate();
   }catch(_){
-    st.className='status err'; st.textContent='השליחה לא הצליחה כרגע. נסה שוב בעוד רגע.';
-  }finally{ btn.disabled=false; btn.textContent='שלח רעיון'; }
+    st.className='status err'; st.textContent=tr('השליחה מהדפדפן לא עברה (ייתכן שהחיבור שלך חוסם אותה). אפשר לשלוח את אותה פנייה במייל בלחיצה אחת:',"Sending from the browser didn't go through (your connection may be blocking it). You can send the same message by email in one click:");
+    const to2=atob('bW9jLmxpYW1nQDk0NjJuYW1oY2Fu').split('').reverse().join('');
+    const body=`${tr('שם','Name')}: ${v('name')}\n${tr('מייל','Email')}: ${v('email')}\n${tr('טלפון','Phone')}: ${v('phone')}\n${tr('תחום','Area')}: ${v('topic')}\n\n${v('ideaTxt')}`;
+    const mb=document.getElementById('mailBtn'); mb.href='mailto:'+to2+'?subject='+encodeURIComponent(tr('רעיון חדש מהאתר','New idea from the website'))+'&body='+encodeURIComponent(body);
+    mb.textContent=tr('שלח במייל במקום ←','Send by email instead →'); document.getElementById('fallback').hidden=false;
+  }finally{ clearTimeout(tmo); btn.disabled=false; btn.textContent=tr('שלח רעיון','Send idea'); }
 });
 }
 </script>
