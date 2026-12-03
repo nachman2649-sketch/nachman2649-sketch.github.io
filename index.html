@@ -146,6 +146,52 @@ textarea{min-height:160px;resize:vertical}
 .btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.5s ease-in-out infinite}
 @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
 @media(max-width:700px){.track{display:none}}
+/* ---- terminal ---- */
+.term{display:flex;flex-direction:row;align-items:center;color:var(--ink);gap:8px;padding:10px 16px;border-top:1px solid var(--line);font:500 14px "JetBrains Mono",monospace;direction:ltr;background:rgba(0,229,255,.04)}
+.term b{color:var(--ok)}
+.term input{flex:1;min-height:34px;padding:4px 6px;border:0;background:transparent;color:var(--ink);font:500 15px "JetBrains Mono",monospace;outline:none}
+.term input::placeholder{color:#56608a}
+.code .out{color:#cfe3ff;display:block;unicode-bidi:plaintext;text-align:left}.code .cmd,.code .err2,.code .c{display:block;unicode-bidi:plaintext;text-align:left}.code .cmd{color:var(--ok)}.code .err2{color:var(--c3)}
+.code a{color:var(--c1)}
+/* ---- particle net ---- */
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* ---- progress + top button ---- */
+#prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:20;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));transform-origin:right;transform:scaleX(0);box-shadow:0 0 12px var(--c1)}
+#top-btn{position:fixed;left:20px;bottom:20px;z-index:20;width:50px;height:50px;border-radius:50%;border:1px solid rgba(0,229,255,.5);background:rgba(8,11,32,.9);color:var(--c1);font:700 20px "JetBrains Mono",monospace;cursor:pointer;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;box-shadow:0 0 20px rgba(0,229,255,.3)}
+#top-btn.show{opacity:1;transform:none}
+#top-btn:hover{background:rgba(0,229,255,.15)}
+/* ---- intro ---- */
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s ease,visibility .6s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .big{font:700 clamp(64px,12vw,120px)/1 "JetBrains Mono",monospace;direction:ltr;display:flex;gap:.08em}
+#intro .big span{background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(170,80,255,.7));opacity:0;transform:translateY(20px);animation:inl .45s cubic-bezier(.2,1.4,.4,1) forwards}
+#intro .big span:nth-child(2){animation-delay:.18s}#intro .big span:nth-child(3){animation-delay:.36s}
+@keyframes inl{to{opacity:1;transform:none}}
+#intro .bar2{width:min(260px,60vw);height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+#intro .bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--ok));animation:fill 1.2s .3s ease forwards}
+@keyframes fill{to{width:100%}}
+#intro small{font:500 14px "JetBrains Mono",monospace;color:var(--mute);direction:ltr}
+/* ---- call demo ---- */
+.demo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px}
+.phone{justify-self:center;width:min(250px,70vw);padding:22px 18px 26px;border-radius:34px;background:linear-gradient(160deg,#1a1f45,#0b0e26);border:1px solid rgba(0,229,255,.35);box-shadow:0 0 50px rgba(170,80,255,.25),inset 0 0 0 2px rgba(255,255,255,.04)}
+.scr{border-radius:14px;background:#04140f;border:1px solid rgba(60,255,140,.35);padding:14px;text-align:center;font-family:"JetBrains Mono",monospace;color:var(--ok);min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 0 24px rgba(60,255,140,.15)}
+.scr .nm{font:700 16px Rubik,sans-serif;color:#d9ffe9}
+.scr .tm{font-size:22px;letter-spacing:.05em}
+.wav{display:flex;gap:4px;align-items:center;height:30px}
+.wav i{width:5px;height:6px;border-radius:3px;background:var(--ok);transition:height .12s}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;direction:ltr}
+.keys span{display:grid;place-items:center;height:34px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font:600 15px "JetBrains Mono",monospace;color:#b8c6ee}
+.keys span.hit{background:rgba(0,229,255,.3);color:#fff}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:330px}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;line-height:1.5;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+.msg.in{opacity:1;transform:none}
+.msg.u{align-self:flex-start;background:rgba(170,80,255,.18);border:1px solid rgba(170,80,255,.4);border-start-start-radius:4px}
+.msg.a{align-self:flex-end;background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.4);border-start-end-radius:4px}
+.msg small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--c1);animation:bounce 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{50%{transform:translateY(-5px);opacity:.4}}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
 footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 
 @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero .ed{order:-1}.about{grid-template-columns:1fr}}
@@ -154,12 +200,15 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
 </style>
 </head>
 <body>
-<canvas id="rain" aria-hidden="true"></canvas><div class="veil"></div><div class="orb a"></div><div class="orb b"></div>
+<div id="intro" aria-hidden="true"><div class="big"><span>&lt;</span><span>/</span><span>&gt;</span></div><div class="bar2"><i></i></div><small>loading ideas...</small></div>
+<div id="prog" aria-hidden="true"></div>
+<canvas id="rain" aria-hidden="true"></canvas><canvas id="net" aria-hidden="true"></canvas><div class="veil"></div><div class="orb a"></div><div class="orb b"></div>
 
 <header>
   <a class="brand" href="#top"><b class="grad">&lt;/&gt;</b> המפתח לפיתוח</a>
   <nav aria-label="ניווט">
     <a href="#services">מה אפשר לבנות</a>
+    <a href="#demo">הדגמה</a>
     <a href="#how">איך זה עובד</a>
     <a href="#about">עליי</a>
     <a href="#faq">שאלות</a>
@@ -178,6 +227,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
       <div class="bar"><i></i><i></i><i></i><span>idea.js</span></div>
       <pre class="code" id="code" dir="ltr"></pre>
       <div class="foot" dir="ltr"><span id="stat">● building...</span><span>UTF-8 · JavaScript</span></div>
+      <label class="term" for="tin"><b>$</b><input id="tin" autocomplete="off" spellcheck="false" placeholder="type help ← נסה להקליד" aria-label="טרמינל: הקלד פקודה"></label>
       <div class="pixwrap"><canvas class="pix" id="pix" width="150" height="26" aria-label="המפתח לפיתוח"></canvas></div>
     </div>
   </section>
@@ -206,6 +256,21 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
         <ul><li>ממשק בעברית שמותאם גם לנייד</li><li>מפות, טבלאות וניהול נתונים</li><li>פרסום ברשת בכתובת משלך</li></ul></article>
     </div>
     <div class="stack" aria-label="טכנולוגיות"><div id="mq"><span>JavaScript</span><span>Python</span><span>Node.js</span><span>REST API</span><span>Webhooks</span><span>LLM</span><span>AI Agents</span><span>IVR</span><span>Speech-to-Text</span><span>Text-to-Speech</span><span>Cloud Servers</span><span>CI/CD</span><span>Git</span><span>Chrome Extensions</span><span>WebAssembly</span><span>HTML · CSS</span></div></div>
+  </section>
+
+  <section class="band" id="demo">
+    <h2>ככה זה <span class="grad">נשמע בטלפון</span></h2>
+    <p class="sub">מחייגים, שואלים בקול, ומקבלים תשובה. בלי אפליקציה ובלי מסך חכם.</p>
+    <div class="demo">
+      <div class="phone" aria-hidden="true">
+        <div class="scr"><div class="nm">עוזר AI</div><div class="tm" id="ctm">00:00</div><div class="wav" id="wav"></div><div id="cst">מחייג...</div></div>
+        <div class="keys" id="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>*</span><span>0</span><span>#</span></div>
+      </div>
+      <div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <p class="note">הדגמה להמחשה בלבד.</p>
+      </div>
+    </div>
   </section>
 
   <section class="band" id="how">
@@ -276,6 +341,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
   </section>
 </main>
 
+<button id="top-btn" type="button" aria-label="חזרה לראש העמוד">↑</button>
 <footer>© 2026 המפתח לפיתוח · נבנה עם קוד, רעיונות והרבה סקרנות</footer>
 
 <script>
@@ -334,11 +400,12 @@ function paint(li,ci,cursor){
 }
 const len=i=>L[i].reduce((a,[,t])=>a+t.length,0);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let termMode=false;
 async function cycle(){
-  for(;;){
+  for(;;){ if(termMode) return;
     stat.className=''; stat.textContent='● building...'; typeTo(0);
     for(let i=0;i<L.length;i++){
-      for(let c=0;c<=len(i);c++){ paint(i,c,true); await wait(i===0?18:34); }
+      for(let c=0;c<=len(i);c++){ if(termMode) return; paint(i,c,true); await wait(i===0?18:34); }
       typeTo(Math.round((i+1)/L.length*12)); await wait(160);
     }
     stat.className='done'; stat.textContent='✓ build succeeded';
@@ -392,6 +459,111 @@ if(!reduce && matchMedia('(hover:hover)').matches){
 
 /* ---- tech strip: duplicate for a seamless loop ---- */
 const mq=document.getElementById('mq'); if(mq) mq.parentElement.appendChild(mq.cloneNode(true)).setAttribute('aria-hidden','true');
+
+/* ---- interactive terminal ---- */
+const tin=document.getElementById('tin'); let hist=[];
+const go=id=>{ document.getElementById(id).scrollIntoView({behavior:reduce?'auto':'smooth'}); };
+const CMDS={
+  help:()=>['commands:','  about     - מי אני','  services  - מה אפשר לבנות','  demo      - הדגמת שיחה','  idea      - לשלוח רעיון','  date      - תאריך עברי ולועזי','  whoami    - ...','  clear     - ניקוי'],
+  about:()=>{ setTimeout(()=>go('about'),400); return ['מפתח מערכות חכמות, אינטגרציות AI ופתרונות מקצה לקצה.','→ scrolling to #about']; },
+  services:()=>{ setTimeout(()=>go('services'),400); return ['IVR · AI agents · automations · extensions · web apps','→ scrolling to #services']; },
+  demo:()=>{ setTimeout(()=>go('demo'),400); return ['→ scrolling to #demo']; },
+  idea:()=>{ setTimeout(()=>{ go('idea'); setTimeout(()=>document.getElementById('name').focus({preventScroll:true}),700); },400); return ['מעולה! פותח את הטופס...','→ scrolling to #idea']; },
+  contact:()=>CMDS.idea(),
+  date:()=>{ const d=new Date(); let h=''; try{ h=new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).format(d); }catch(_){} return [h?'תאריך עברי: '+h:'', 'תאריך לועזי: '+d.toLocaleDateString('he-IL')].filter(Boolean); },
+  whoami:()=>['guest — ואולי בקרוב: מישהו עם רעיון מעולה'],
+  sudo:()=>['nice try. permission denied.'],
+  clear:()=>{ termLines=[]; return null; },
+  exit:()=>{ termMode=false; termLines=[]; codeEl.innerHTML=''; cycle(); return null; }
+};
+const ALIAS={'עזרה':'help','עליי':'about','שירותים':'services','הדגמה':'demo','רעיון':'idea','קשר':'contact','תאריך':'date','נקה':'clear','יציאה':'exit'};
+let termLines=[];
+function drawTerm(){
+  codeEl.innerHTML=termLines.slice(-11).map(([c,t])=>`<span class="${c}">${esc(t)}</span>`).join('');
+}
+tin.addEventListener('focus',()=>{ if(!termMode){ termMode=true; stat.className='done'; stat.textContent='● terminal mode'; termLines=[['c','// welcome! type help (או: עזרה)']]; drawTerm(); typeTo(12); }});
+tin.addEventListener('keydown',e=>{
+  if(e.key!=='Enter') return;
+  const raw=tin.value.trim(); tin.value=''; if(!raw) return;
+  const cmd=(ALIAS[raw]||raw).toLowerCase().split(/\s+/)[0];
+  termLines.push(['cmd','$ '+raw]);
+  const f=CMDS[cmd];
+  if(f){ const out=f(); if(out){ out.forEach(l=>termLines.push(['out',l])); } if(cmd==='exit'){ stat.textContent='● building...'; return; } }
+  else termLines.push(['err2',`command not found: ${raw} — type help`]);
+  drawTerm();
+});
+
+/* ---- reactive particle network ---- */
+const net=document.getElementById('net');
+if(net && !reduce){
+  const nx=net.getContext('2d'); let P=[], NW=0, NH=0, mouse={x:-999,y:-999};
+  const sizeNet=()=>{ const d=Math.min(devicePixelRatio||1,2); NW=innerWidth; NH=innerHeight; net.width=NW*d; net.height=NH*d; nx.setTransform(d,0,0,d,0,0);
+    const n=NW<700?34:70; P=Array.from({length:n},()=>({x:Math.random()*NW,y:Math.random()*NH,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})); };
+  addEventListener('resize',sizeNet); sizeNet();
+  addEventListener('mousemove',e=>{ mouse.x=e.clientX; mouse.y=e.clientY; });
+  addEventListener('mouseout',()=>{ mouse.x=mouse.y=-999; });
+  (function step(){
+    nx.clearRect(0,0,NW,NH);
+    for(const p of P){
+      const dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
+      if(d2<22000){ const f=.6/Math.sqrt(d2+1); p.vx+=dx*f*.05; p.vy+=dy*f*.05; }
+      p.vx*=.985; p.vy*=.985; p.vx+=(Math.random()-.5)*.02; p.vy+=(Math.random()-.5)*.02;
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>NW) p.vx*=-1; if(p.y<0||p.y>NH) p.vy*=-1;
+    }
+    for(let i=0;i<P.length;i++){ const a=P[i];
+      for(let j=i+1;j<P.length;j++){ const b=P[j], dx=a.x-b.x, dy=a.y-b.y, d=dx*dx+dy*dy;
+        if(d<16000){ nx.strokeStyle=`rgba(120,170,255,${(1-d/16000)*.28})`; nx.lineWidth=1; nx.beginPath(); nx.moveTo(a.x,a.y); nx.lineTo(b.x,b.y); nx.stroke(); } }
+      const md=(a.x-mouse.x)**2+(a.y-mouse.y)**2;
+      if(md<26000){ nx.strokeStyle=`rgba(0,229,255,${(1-md/26000)*.6})`; nx.beginPath(); nx.moveTo(a.x,a.y); nx.lineTo(mouse.x,mouse.y); nx.stroke(); }
+      nx.fillStyle='rgba(0,229,255,.75)'; nx.beginPath(); nx.arc(a.x,a.y,1.8,0,6.3); nx.fill();
+    }
+    requestAnimationFrame(step);
+  })();
+}
+
+/* ---- progress bar + back to top ---- */
+const prog=document.getElementById('prog'), topBtn=document.getElementById('top-btn');
+const onScroll=()=>{ const h=document.documentElement.scrollHeight-innerHeight; const r=h>0?scrollY/h:0; prog.style.transform=`scaleX(${r})`; topBtn.classList.toggle('show',scrollY>600); };
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+
+/* ---- intro screen (once per visit) ---- */
+const intro=document.getElementById('intro');
+let seen=false; try{ seen=sessionStorage.getItem('introSeen')==='1'; sessionStorage.setItem('introSeen','1'); }catch(_){}
+if(reduce||seen) intro.remove(); else setTimeout(()=>{ intro.classList.add('gone'); setTimeout(()=>intro.remove(),700); },1700);
+
+/* ---- AI phone-call demo ---- */
+const chat=document.getElementById('chat'), wav=document.getElementById('wav'), ctm=document.getElementById('ctm'), cst=document.getElementById('cst'), keys=[...document.querySelectorAll('#keys span')];
+for(let i=0;i<9;i++) wav.appendChild(document.createElement('i'));
+let hebDate=''; try{ hebDate=new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',month:'long'}).format(new Date()); }catch(_){}
+const SCRIPT=[
+  ['u','תזכיר לי מחר בשמונה בבוקר להתקשר לחשמלאי.'],
+  ['a','בסדר. קבעתי לך תזכורת למחר בשמונה בבוקר: להתקשר לחשמלאי. אצלצל אליך בזמן.'],
+  ...(hebDate?[['u','מה התאריך העברי היום?'],['a',`היום ${hebDate}.`]]:[]),
+  ['u','יש לי מיילים חדשים?'],
+  ['a','הגיעו שלושה מיילים חדשים. הראשון מהמשרד, על הפגישה של מחר. להקריא לך אותו?']
+];
+let speaking=false, secs=0, callOn=false;
+setInterval(()=>{ wav.querySelectorAll('i').forEach(b=>b.style.height=(speaking?6+Math.random()*24:6)+'px'); },120);
+setInterval(()=>{ if(callOn){ secs++; ctm.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0'); } },1000);
+function bubble(who,html){ const m=document.createElement('div'); m.className='msg '+who; m.innerHTML=`<small>${who==='u'?'מתקשר':'עוזר AI'}</small>`+html; chat.appendChild(m); requestAnimationFrame(()=>m.classList.add('in')); return m; }
+async function runDemo(){
+  for(;;){
+    chat.innerHTML=''; secs=0; ctm.textContent='00:00'; cst.textContent='מחייג...'; callOn=false;
+    await wait(1200); callOn=true; cst.textContent='בשיחה';
+    for(const k of [0,4]){ keys[k].classList.add('hit'); await wait(250); keys[k].classList.remove('hit'); await wait(150); }
+    for(const [who,text] of SCRIPT){
+      if(who==='a'){ const t=bubble('a','<span class="dots"><i></i><i></i><i></i></span>'); cst.textContent='חושב...'; await wait(1100);
+        t.innerHTML=`<small>עוזר AI</small>${esc(text)}`; speaking=true; cst.textContent='מקריא תשובה'; await wait(1800+text.length*35); speaking=false; cst.textContent='בשיחה'; }
+      else { cst.textContent='מקשיב...'; speaking=true; bubble('u',esc(text)); await wait(1400+text.length*25); speaking=false; }
+      await wait(500);
+    }
+    cst.textContent='השיחה הסתיימה'; callOn=false; await wait(3500);
+  }
+}
+if(reduce){ SCRIPT.forEach(([w,t])=>bubble(w,esc(t)).classList.add('in')); cst.textContent='בשיחה'; }
+else { const dio=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ dio.disconnect(); runDemo(); } },{threshold:.3}); dio.observe(document.getElementById('demo')); }
 
 /* ---- idea form: sent straight to email ---- */
 const f=document.getElementById('f'), st=document.getElementById('status'), btn=document.getElementById('send');
