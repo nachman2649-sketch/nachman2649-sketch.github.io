@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>המפתח לפיתוח</title>
+<meta name="description" content="יש לך רעיון? בוא נהפוך אותו לפיתוח. מערכות טלפוניות חכמות, סוכני AI, אוטומציות, תוספי דפדפן ואפליקציות רשת.">
+<meta name="theme-color" content="#060818">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%2300e5ff'/%3E%3Cstop offset='.5' stop-color='%23aa50ff'/%3E%3Cstop offset='1' stop-color='%23ff5ac8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23080b20'/%3E%3Cpath d='M22 20 10 32l12 12M42 20l12 12-12 12M36 14 28 50' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="המפתח לפיתוח">
+<meta property="og:title" content="המפתח לפיתוח – יש לך רעיון? בוא נהפוך אותו לפיתוח">
+<meta property="og:description" content="מערכות טלפוניות חכמות, סוכני AI בשליטה מהטלפון, אוטומציות, תוספי דפדפן ואפליקציות רשת. שלחו רעיון ונבדוק יחד איך לבנות אותו.">
+<meta property="og:url" content="https://nachman2649-sketch.github.io/">
+<meta property="og:image" content="https://nachman2649-sketch.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nachman2649-sketch.github.io/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -151,7 +165,7 @@ textarea{min-height:160px;resize:vertical}
 .term b{color:var(--ok)}
 .term input{flex:1;min-height:34px;padding:4px 6px;border:0;background:transparent;color:var(--ink);font:500 15px "JetBrains Mono",monospace;outline:none}
 .term input::placeholder{color:#56608a}
-.code .out{color:#cfe3ff;display:block;unicode-bidi:plaintext;text-align:left}.code .cmd,.code .err2,.code .c{display:block;unicode-bidi:plaintext;text-align:left}.code .cmd{color:var(--ok)}.code .err2{color:var(--c3)}
+.code .out{color:#cfe3ff;display:block;unicode-bidi:plaintext;text-align:left}.code .tc{color:#4f8f84}.code .cmd,.code .err2,.code .tc{display:block;unicode-bidi:plaintext;text-align:left}.code .cmd{color:var(--ok)}.code .err2{color:var(--c3)}
 .code a{color:var(--c1)}
 /* ---- particle net ---- */
 #net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -251,6 +265,45 @@ body.hacker,body.hacker *{font-family:"JetBrains Mono",monospace!important}
 .hk-flash{position:fixed;inset:0;z-index:55;display:grid;place-items:center;background:rgba(0,10,4,.85);color:#3cff8c;font:700 clamp(28px,6vw,64px) "JetBrains Mono",monospace;letter-spacing:.1em;text-shadow:0 0 20px #3cff8c;pointer-events:none;animation:hk 1.4s ease forwards}
 @keyframes hk{0%{opacity:0}15%,70%{opacity:1}100%{opacity:0}}
 @media(max-width:860px){.builder{grid-template-columns:1fr}.bout{position:static}}
+/* ---- themes ---- */
+body.th-sunset{--c1:#ff9a3c;--c2:#ff3c6e;--c3:#ffd23c}
+body.th-ocean{--c1:#3cc8ff;--c2:#3c6eff;--c3:#7cf0ff}
+body.th-gold{--c1:#ffd166;--c2:#4d7cff;--c3:#ffe8a3}
+body.th-rose{--c1:#ff7ad9;--c2:#9b5cff;--c3:#ffb3e6}
+.hdr-r{display:flex;align-items:center;gap:14px}
+.pal{position:relative}
+.pal>button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(12,16,44,.8);cursor:pointer;display:grid;place-items:center}
+.pal>button i{width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--c1),var(--c2),var(--c3),var(--c1));box-shadow:0 0 10px var(--c1)}
+.pal-pop{position:absolute;top:50px;inset-inline-end:0;display:none;gap:8px;padding:10px;border-radius:14px;border:1px solid var(--line);background:rgba(8,11,32,.97);box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:30}
+.pal.open .pal-pop{display:flex}
+.pal-pop button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.pal-pop button[aria-pressed=true]{border-color:#fff}
+/* ---- chat widget ---- */
+#cb-btn{position:fixed;right:20px;bottom:20px;z-index:40;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 30px rgba(0,229,255,.45);display:grid;place-items:center}
+#cb-btn svg{width:30px;height:30px;stroke:#05061a;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#cb-btn::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--c1);animation:ripple 2.2s ease-out infinite}
+#cb-btn .dot{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:var(--c3);border:2px solid var(--bg)}
+#cb{position:fixed;right:20px;bottom:92px;z-index:41;width:min(360px,calc(100vw - 40px));height:min(520px,calc(100vh - 130px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;border:1px solid rgba(0,229,255,.4);background:rgba(8,11,32,.97);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(170,80,255,.25);transform:translateY(20px) scale(.96);opacity:0;visibility:hidden;transition:all .3s cubic-bezier(.2,1.2,.4,1)}
+#cb.open{transform:none;opacity:1;visibility:visible}
+.cb-h{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(90deg,rgba(0,229,255,.15),rgba(170,80,255,.15));border-bottom:1px solid var(--line)}
+.cb-h b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.cb-h b svg{width:20px;height:20px;stroke:#05061a;fill:none;stroke-width:2;stroke-linecap:round}
+.cb-h div{flex:1;line-height:1.3}.cb-h small{display:block;color:var(--mute);font-size:12px}
+.cb-h small::before{content:"● ";color:var(--ok)}
+.cb-h button{width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:20px;cursor:pointer}
+.cb-m{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cb-m .m{max-width:85%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.5;animation:mIn .3s ease}
+@keyframes mIn{from{opacity:0;transform:translateY(8px)}}
+.cb-m .bot{align-self:flex-end;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);border-start-end-radius:4px}
+.cb-m .me{align-self:flex-start;background:rgba(170,80,255,.2);border:1px solid rgba(170,80,255,.4);border-start-start-radius:4px}
+.cb-m .m a,.cb-m .m button.lnk{display:inline-block;margin-top:6px;padding:5px 12px;border-radius:999px;border:1px solid var(--c1);color:var(--c1);background:transparent;font:500 13px Rubik,sans-serif;cursor:pointer;text-decoration:none}
+.cb-q{display:flex;gap:6px;padding:4px 14px 10px;overflow-x:auto;scrollbar-width:thin}
+.cb-q button{flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(12,16,44,.9);color:var(--ink);font:500 13px Rubik,sans-serif;cursor:pointer}
+.cb-q button:hover{border-color:var(--c1)}
+.cb-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.cb-f input{flex:1;min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(4,6,20,.9);color:var(--ink);font:16px Rubik,sans-serif}
+.cb-f button{width:44px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#05061a;font-size:18px;cursor:pointer}
+@media(max-width:600px){#cb{right:10px;bottom:84px;width:calc(100vw - 20px)}}
 footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 
 @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero .ed{order:-1}.about{grid-template-columns:1fr}}
@@ -265,6 +318,15 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
 
 <header>
   <a class="brand" href="#top"><b class="grad">&lt;/&gt;</b> המפתח לפיתוח</a>
+  <div class="hdr-r">
+  <div class="pal" id="pal"><button type="button" aria-label="בחירת צבעים" aria-expanded="false"><i></i></button>
+    <div class="pal-pop" role="group" aria-label="ערכות צבע">
+      <button type="button" data-th="" aria-label="ניאון" style="background:conic-gradient(#00e5ff,#aa50ff,#ff5ac8,#00e5ff)"></button>
+      <button type="button" data-th="th-sunset" aria-label="שקיעה" style="background:conic-gradient(#ff9a3c,#ff3c6e,#ffd23c,#ff9a3c)"></button>
+      <button type="button" data-th="th-ocean" aria-label="אוקיינוס" style="background:conic-gradient(#3cc8ff,#3c6eff,#7cf0ff,#3cc8ff)"></button>
+      <button type="button" data-th="th-gold" aria-label="זהב" style="background:conic-gradient(#ffd166,#4d7cff,#ffe8a3,#ffd166)"></button>
+      <button type="button" data-th="th-rose" aria-label="ורוד" style="background:conic-gradient(#ff7ad9,#9b5cff,#ffb3e6,#ff7ad9)"></button>
+    </div></div>
   <nav aria-label="ניווט">
     <a href="#services">מה אפשר לבנות</a>
     <a href="#demo">הדגמה</a>
@@ -274,6 +336,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
     <a href="#faq">שאלות</a>
     <a href="#idea">שלח רעיון</a>
   </nav>
+  </div>
 </header>
 
 <main id="top">
@@ -427,6 +490,13 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
 </main>
 
 <button id="top-btn" type="button" aria-label="חזרה לראש העמוד">↑</button>
+<button id="cb-btn" type="button" aria-label="פתיחת צ'אט עם העוזר" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5M9.5 13h.01M14.5 13h.01M10 16.5h4"/></svg><span class="dot"></span></button>
+<div id="cb" role="dialog" aria-label="צ'אט עם העוזר">
+  <div class="cb-h"><b><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5M9.5 13h.01M14.5 13h.01M10 16.5h4"/></svg></b><div>העוזר של המפתח לפיתוח<small>עוזר אוטומטי · זמין עכשיו</small></div><button type="button" id="cb-x" aria-label="סגירה">✕</button></div>
+  <div class="cb-m" id="cbm" aria-live="polite"></div>
+  <div class="cb-q" id="cbq"></div>
+  <form class="cb-f" id="cbf"><input id="cbi" placeholder="כתוב שאלה..." autocomplete="off" aria-label="הודעה לעוזר"><button type="submit" aria-label="שליחה">←</button></form>
+</div>
 <canvas id="confetti" aria-hidden="true"></canvas><div class="toast" id="toast" role="status"><b>✓</b><p>הרעיון התקבל!</p><small>אחזור אליך במייל בהקדם</small></div>
 <footer>© 2026 המפתח לפיתוח · נבנה עם קוד, רעיונות והרבה סקרנות <span style="opacity:.45;font-family:JetBrains Mono,monospace;font-size:12px">· psst... try <b>matrix</b> in the terminal</span></footer>
 
@@ -567,7 +637,7 @@ let termLines=[];
 function drawTerm(){
   codeEl.innerHTML=termLines.slice(-11).map(([c,t])=>`<span class="${c}">${esc(t)}</span>`).join('');
 }
-tin.addEventListener('focus',()=>{ if(!termMode){ termMode=true; stat.className='done'; stat.textContent='● terminal mode'; termLines=[['c','// welcome! type help (או: עזרה)']]; drawTerm(); typeTo(12); }});
+tin.addEventListener('focus',()=>{ if(!termMode){ termMode=true; stat.className='done'; stat.textContent='● terminal mode'; termLines=[['tc','// welcome! type help (או: עזרה)']]; drawTerm(); typeTo(12); }});
 tin.addEventListener('keydown',e=>{
   if(e.key!=='Enter') return;
   const raw=tin.value.trim(); tin.value=''; if(!raw) return;
@@ -722,6 +792,56 @@ function hackerMode(on){
 }
 CMDS.matrix=()=>hackerMode(!document.body.classList.contains('hacker'));
 CMDS.hack=CMDS.matrix; ALIAS['האקר']='matrix'; ALIAS['מטריקס']='matrix';
+
+/* ---- theme picker ---- */
+const pal=document.getElementById('pal'), palBtn=pal.querySelector('button');
+const THS=['th-sunset','th-ocean','th-gold','th-rose'];
+function setTheme(t){ THS.forEach(c=>document.body.classList.remove(c)); if(t) document.body.classList.add(t);
+  pal.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===t))); try{ localStorage.setItem('theme',t); }catch(_){} }
+let savedTh=''; try{ savedTh=localStorage.getItem('theme')||''; }catch(_){} setTheme(THS.includes(savedTh)?savedTh:'');
+palBtn.addEventListener('click',e=>{ e.stopPropagation(); const o=pal.classList.toggle('open'); palBtn.setAttribute('aria-expanded',String(o)); });
+pal.querySelectorAll('[data-th]').forEach(b=>b.addEventListener('click',()=>{ setTheme(b.dataset.th); pal.classList.remove('open'); }));
+document.addEventListener('click',e=>{ if(!pal.contains(e.target)) pal.classList.remove('open'); });
+
+/* ---- chat assistant (scripted, no AI) ---- */
+const cb=document.getElementById('cb'), cbBtn=document.getElementById('cb-btn'), cbm=document.getElementById('cbm'), cbq=document.getElementById('cbq'), cbi=document.getElementById('cbi');
+const KB=[
+ {q:'מה אפשר לבנות?',k:['לבנות','בונה','שירות','מה אתה','מה אפשר','עושה'],a:'אני בונה מערכות טלפוניות חכמות, סוכני AI שמנוהלים מהטלפון, אוטומציות בין מערכות, תוספי דפדפן ואפליקציות רשת.',go:['services','לכל השירותים']},
+ {q:'כמה זה עולה?',k:['עולה','מחיר','עלות','כסף','תשלום','תקציב'],a:'זה תלוי בהיקף ובמורכבות של הרעיון. אחרי שנבין מה אתה צריך, אפשר לדבר על זה בלי שום התחייבות מראש.',go:['idea','שלח רעיון']},
+ {q:'איך מתחילים?',k:['מתחיל','מתחילים','להתחיל','איך','צעד'],a:'הכי פשוט: מתארים את הרעיון בכמה מילים בטופס. לא בטוח איך לנסח? יש בונה רעיונות שכותב את זה בשבילך.',go:['build','לבונה הרעיונות']},
+ {q:'זה עובד מטלפון כשר?',k:['כשר','טלפון','שיחה','קו','ivr','מקשים'],a:'כן. אחד התחומים המרכזיים שלי הוא מערכות שעובדות בשיחת טלפון רגילה, גם מטלפון כשר, בלי אפליקציה ובלי סמארטפון.',go:['demo','לראות הדגמה']},
+ {q:'מה זה סוכן AI?',k:['סוכן','agent','בינה','ai','מלאכותית','gpt','קלוד'],a:'סוכן AI הוא תוכנה חכמה שפועלת בשבילך ברקע: קוראת ומסכמת מיילים, עונה, מנהלת משימות, ואפשר לנהל אותה בשיחת טלפון.',go:['demo','איך זה נשמע']},
+ {q:'כמה זמן זה לוקח?',k:['זמן','מתי','מהר','ימים','שבוע'],a:'תלוי במה שבונים. כלי פשוט יכול להיות מוכן מהר, ומערכת מורכבת לוקחת יותר. נעריך את זה אחרי שנבין את הרעיון.',go:['idea','שלח רעיון']},
+ {q:'תוספים לדפדפן',k:['תוסף','כרום','chrome','דפדפן','נטפרי'],a:'אני מפתח תוספי דפדפן לפי צורך, כולל עיבוד מדיה ישירות בדפדפן, ומתאים אותם גם לגלישה מסוננת.',go:['services','לפרטים']},
+ {q:'איך יוצרים קשר?',k:['קשר','מייל','לפנות','דבר','לדבר','מספר'],a:'שולחים רעיון או שאלה בטופס שבתחתית העמוד, והפנייה מגיעה ישירות אליי. אחזור אליך במייל.',go:['idea','לטופס']}
+];
+const say=(html,cls='bot')=>{ const m=document.createElement('div'); m.className='m '+cls; m.innerHTML=html; cbm.appendChild(m); cbm.scrollTop=cbm.scrollHeight; return m; };
+function botReply(item,raw){
+  const t=say('<span class="dots"><i></i><i></i><i></i></span>');
+  setTimeout(()=>{
+    if(item){ t.innerHTML=esc(item.a)+(item.go?`<br><button type="button" class="lnk" data-go="${item.go[0]}">${esc(item.go[1])} ←</button>`:''); }
+    else { t.innerHTML='שאלה טובה! את זה עדיף שאענה עליה אישית. רוצה שאעביר את השאלה שלך לטופס?<br><button type="button" class="lnk" data-ask="1">כן, תעביר לטופס ←</button>'; t.dataset.q=raw; }
+    cbm.scrollTop=cbm.scrollHeight;
+  },700+Math.random()*500);
+}
+function ask(text){
+  if(!text) return; say(esc(text),'me');
+  const low=text.toLowerCase(); let best=null,score=0;
+  KB.forEach(it=>{ const s=it.k.filter(k=>low.includes(k)).length; if(s>score){ score=s; best=it; } });
+  botReply(best,text);
+}
+KB.forEach(it=>{ const b=document.createElement('button'); b.type='button'; b.textContent=it.q; b.addEventListener('click',()=>ask(it.q)); cbq.appendChild(b); });
+cbm.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){ go(g.dataset.go); if(innerWidth<700) toggleCb(false); return; }
+  const a=e.target.closest('[data-ask]'); if(a){ const q=a.closest('.m').dataset.q||''; const ta=document.getElementById('ideaTxt'); ta.value=(ta.value?ta.value+'\n\n':'')+q; go('idea'); toggleCb(false); }
+});
+function toggleCb(on){ cb.classList.toggle('open',on); cbBtn.setAttribute('aria-expanded',String(on)); cbBtn.querySelector('.dot')?.remove();
+  if(on && !cbm.children.length){ say('שלום! 👋 אני העוזר האוטומטי של האתר. אפשר לבחור שאלה למטה או לכתוב לי.'); }
+  if(on) setTimeout(()=>cbi.focus(),300); }
+cbBtn.addEventListener('click',()=>toggleCb(!cb.classList.contains('open')));
+document.getElementById('cb-x').addEventListener('click',()=>toggleCb(false));
+document.getElementById('cbf').addEventListener('submit',e=>{ e.preventDefault(); const v=cbi.value.trim(); cbi.value=''; ask(v); });
+addEventListener('keydown',e=>{ if(e.key==='Escape') toggleCb(false); });
 
 /* ---- idea form: sent straight to email ---- */
 const f=document.getElementById('f'), st=document.getElementById('status'), btn=document.getElementById('send');
