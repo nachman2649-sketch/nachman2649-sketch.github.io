@@ -86,6 +86,66 @@ textarea{min-height:160px;resize:vertical}
 .hp{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;inset-inline-start:0}
 .status{grid-column:1/-1;margin:0;min-height:1.6em;font-weight:500}
 .status.ok{color:var(--ok)}.status.err{color:var(--c3)}
+/* ---- motion layer ---- */
+.rot{white-space:nowrap}
+.rot::after{content:"";display:inline-block;width:.08em;height:.9em;margin-inline-start:.08em;vertical-align:-.08em;background:var(--c1);animation:blink 1s steps(1) infinite}
+.orb{position:fixed;z-index:0;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.orb.a{width:420px;height:420px;background:var(--c2);top:-120px;left:-120px}
+.orb.b{width:360px;height:360px;background:var(--c1);bottom:-140px;right:-100px;animation-duration:23s}
+@keyframes drift{to{transform:translate(120px,80px) scale(1.15)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.card{position:relative;overflow:hidden;transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(0,229,255,.16),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-size:15px;color:#c3cdee}
+.card li{display:flex;gap:8px;align-items:baseline}
+.card li::before{content:"›";color:var(--c1);font-weight:700}
+.ic svg *{transform-box:fill-box;transform-origin:center}
+.ic .ring{animation:ring 2.6s ease-in-out infinite}
+.ic .wave{animation:wave 2.6s ease-out infinite}.ic .wave.w2{animation-delay:.35s}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-14deg)}70%{transform:rotate(12deg)}75%{transform:rotate(-10deg)}80%{transform:rotate(6deg)}}
+@keyframes wave{0%,55%{opacity:0}70%{opacity:1}100%{opacity:0}}
+.ic .core{animation:core 2.2s ease-in-out infinite}
+.ic .pin{animation:pin 1.6s ease-in-out infinite}.ic .pin:nth-of-type(2n){animation-delay:.4s}.ic .pin:nth-of-type(3n){animation-delay:.8s}
+@keyframes core{50%{stroke:var(--c3)}}
+@keyframes pin{50%{opacity:.25}}
+.ic .lnk-a{animation:lnkA 2.4s ease-in-out infinite}.ic .lnk-b{animation:lnkB 2.4s ease-in-out infinite}.ic .lnk-m{animation:lnkM 2.4s ease-in-out infinite}
+@keyframes lnkA{0%,100%{transform:translateX(-3px)}40%,70%{transform:translateX(0)}}
+@keyframes lnkB{0%,100%{transform:translateX(3px)}40%,70%{transform:translateX(0)}}
+@keyframes lnkM{0%,30%,100%{opacity:0}45%,70%{opacity:1}}
+.ic .ant{animation:pin 1.2s ease-in-out infinite;fill:var(--c3);stroke:var(--c3)}
+.ic .eye{animation:eye 3.2s steps(1) infinite}
+@keyframes eye{0%,92%,100%{opacity:1}94%{opacity:0}}
+.ic .pz{animation:pz 3s ease-in-out infinite}
+@keyframes pz{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(.9)}}
+.ic .typ{stroke-dasharray:12;stroke-dashoffset:12;animation:typ 2.4s steps(6) infinite}
+@keyframes typ{60%,100%{stroke-dashoffset:0}}
+.card:hover .ic{box-shadow:0 0 22px rgba(0,229,255,.45)}
+.stack{display:flex;gap:12px;overflow:hidden;margin-top:32px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);direction:ltr}
+.stack div{display:flex;gap:12px;flex:none;animation:marq 32s linear infinite}
+.stack span{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(12,16,44,.8);font:500 14px "JetBrains Mono",monospace;color:#bcd0ff}
+@keyframes marq{to{transform:translateX(calc(-100% - 12px))}}
+.steps{position:relative}
+.track{position:absolute;inset-inline:6%;top:46px;height:2px;background:linear-gradient(90deg,transparent,rgba(170,80,255,.5),transparent);z-index:0}
+.track i{position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--c1);box-shadow:0 0 14px var(--c1);animation:run 4s linear infinite}
+@keyframes run{from{right:0}to{right:100%}}
+.step{z-index:1}
+.step b{animation:pop 4s ease-in-out infinite}
+.step:nth-child(3) b{animation-delay:1s}.step:nth-child(4) b{animation-delay:2s}.step:nth-child(5) b{animation-delay:3s}
+@keyframes pop{0%,15%,100%{transform:scale(1)}7%{transform:scale(1.18);box-shadow:0 0 20px var(--c1)}}
+.faq{display:grid;gap:12px;margin-top:24px;max-width:860px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:0 20px;transition:border-color .25s}
+.faq details[open]{border-color:rgba(0,229,255,.45)}
+.faq summary{cursor:pointer;list-style:none;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 22px "JetBrains Mono",monospace;color:var(--c1);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 18px;color:var(--mute)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+@media(max-width:700px){.track{display:none}}
 footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 
 @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero .ed{order:-1}.about{grid-template-columns:1fr}}
@@ -94,7 +154,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
 </style>
 </head>
 <body>
-<canvas id="rain" aria-hidden="true"></canvas><div class="veil"></div>
+<canvas id="rain" aria-hidden="true"></canvas><div class="veil"></div><div class="orb a"></div><div class="orb b"></div>
 
 <header>
   <a class="brand" href="#top"><b class="grad">&lt;/&gt;</b> המפתח לפיתוח</a>
@@ -102,6 +162,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
     <a href="#services">מה אפשר לבנות</a>
     <a href="#how">איך זה עובד</a>
     <a href="#about">עליי</a>
+    <a href="#faq">שאלות</a>
     <a href="#idea">שלח רעיון</a>
   </nav>
 </header>
@@ -109,7 +170,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
 <main id="top">
   <section class="band hero">
     <div>
-      <h1>יש לך רעיון?<br><span class="grad">בוא נהפוך אותו לפיתוח.</span></h1>
+      <h1>יש לך רעיון?<br><span class="grad">בוא נהפוך אותו <span class="rot" id="rot">לפיתוח</span></span></h1>
       <p class="lead">מערכות חכמות, אוטומציות וכלים מותאמים אישית, מהרעיון ועד מוצר שעובד.</p>
       <a class="btn" href="#idea">שלח לי את הרעיון שלך ←</a>
     </div>
@@ -125,31 +186,40 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
     <h2>מה אפשר <span class="grad">לבנות יחד</span></h2>
     <p class="sub">כמה מהדברים שאני יודע להפוך מרעיון למערכת עובדת:</p>
     <div class="grid">
-      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M15 3a6 6 0 0 1 6 6M15 7a2 2 0 0 1 2 2"/></svg></div>
-        <h3>מערכת טלפונית חכמה</h3><p>קו טלפוני מבוסס בינה מלאכותית לעסק, לארגון או לקהילה, שמנהל שיחה, עונה ומבצע פעולות.</p></article>
-      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 10h.01M15 10h.01M9.5 14h5M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
-        <h3>עוזר AI מותאם אישית</h3><p>שילוב מודלי שפה מתקדמים בתהליכי עבודה, כולל בניית סקילים וסוכנים ייעודיים.</p></article>
-      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg></div>
-        <h3>אוטומציות וחיבורים בין מערכות</h3><p>שרתים, ממשקי API ותהליכים אוטומטיים, שחוסכים עבודה ידנית ומחברים את הכלים שלך.</p></article>
-      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7z"/></svg></div>
-        <h3>תוסף דפדפן לפי צורך</h3><p>כלי שעושה בדיוק את מה שחסר לך בדפדפן, ומותאם גם לגלישה מסוננת.</p></article>
-      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 14l-2 2 2 2M16 14l2 2-2 2M13 13l-2 6"/></svg></div>
-        <h3>כלי רשת ואפליקציה ייעודית</h3><p>אפליקציית רשת לניהול, מיפוי או ארגון מידע, שנבנית סביב הצורך שלך.</p></article>
+      <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path class="ring" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/><path class="wave w2" d="M15 3a6 6 0 0 1 6 6"/><path class="wave" d="M15 7a2 2 0 0 1 2 2"/></svg></div>
+        <h3>מערכת טלפונית חכמה</h3><p>קו טלפוני מבוסס בינה מלאכותית לעסק, לארגון או לקהילה, שמנהל שיחה, עונה ומבצע פעולות.</p>
+        <ul><li>זיהוי דיבור והקראת תשובות בקול</li><li>תפריטים ושלוחות חכמות</li><li>התראות ותזכורות יזומות</li></ul></article>
+      <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect class="core" x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 14h5"/><path d="M9 10h.01M15 10h.01"/><path class="pin" d="M9 2v4"/><path class="pin" d="M15 2v4"/><path class="pin" d="M9 18v4"/><path class="pin" d="M15 18v4"/><path class="pin" d="M2 9h4"/><path class="pin" d="M2 15h4"/><path class="pin" d="M18 9h4"/><path class="pin" d="M18 15h4"/></svg></div>
+        <h3>עוזר AI מותאם אישית</h3><p>שילוב מודלי שפה מתקדמים בתהליכי עבודה, כולל בניית סקילים וסוכנים ייעודיים.</p>
+        <ul><li>חיבור למודלי השפה המובילים</li><li>סקילים והנחיות מותאמות לצורך שלך</li><li>זיכרון שיחה והמשכיות</li></ul></article>
+      <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5"/><circle class="ant" cx="12" cy="4" r="1.2"/><path class="eye" d="M9.5 13h.01M14.5 13h.01"/><path d="M10 16.5h4"/><path class="wave" d="M2 11v4"/><path class="wave w2" d="M22 11v4"/></svg></div>
+        <h3>סוכני AI בשליטה מהטלפון</h3><p>סוכן חכם שעובד בשבילך ברקע, מבצע משימות ועונה בשמך, ואתה מנהל אותו בשיחת טלפון פשוטה.</p>
+        <ul><li>סוכנים שפועלים בענן מסביב לשעון</li><li>שליטה ומעקב בשיחה טלפונית, גם מטלפון כשר</li><li>מענה אוטומטי וביצוע משימות</li></ul></article>
+      <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path class="lnk-a" d="M9 7H6a4 4 0 0 0 0 8h3"/><path class="lnk-b" d="M15 7h3a4 4 0 0 1 0 8h-3"/><path class="lnk-m" d="M8 11h8"/></svg></div>
+        <h3>אוטומציות וחיבורים בין מערכות</h3><p>שרתים, ממשקי API ותהליכים אוטומטיים, שחוסכים עבודה ידנית ומחברים את הכלים שלך.</p>
+        <ul><li>שרתי ענן קלים, בלי מחשב שצריך להשאיר דולק</li><li>חיבור API בין שירותים שונים</li><li>עדכון ופריסה אוטומטיים</li></ul></article>
+      <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path class="pz" d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7z"/></svg></div>
+        <h3>תוסף דפדפן לפי צורך</h3><p>כלי שעושה בדיוק את מה שחסר לך בדפדפן, ומותאם גם לגלישה מסוננת.</p>
+        <ul><li>עיבוד מדיה ישירות בדפדפן</li><li>עובד בלי שרת חיצוני</li><li>אייקון ועיצוב משלך</li></ul></article>
+      <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><path d="M8 13l-2 2 2 2M16 13l2 2-2 2"/><path class="typ" d="M13 12.5l-2 5.5"/></svg></div>
+        <h3>כלי רשת ואפליקציה ייעודית</h3><p>אפליקציית רשת לניהול, מיפוי או ארגון מידע, שנבנית סביב הצורך שלך.</p>
+        <ul><li>ממשק בעברית שמותאם גם לנייד</li><li>מפות, טבלאות וניהול נתונים</li><li>פרסום ברשת בכתובת משלך</li></ul></article>
     </div>
+    <div class="stack" aria-label="טכנולוגיות"><div id="mq"><span>JavaScript</span><span>Python</span><span>Node.js</span><span>REST API</span><span>Webhooks</span><span>LLM</span><span>AI Agents</span><span>IVR</span><span>Speech-to-Text</span><span>Text-to-Speech</span><span>Cloud Servers</span><span>CI/CD</span><span>Git</span><span>Chrome Extensions</span><span>WebAssembly</span><span>HTML · CSS</span></div></div>
   </section>
 
   <section class="band" id="how">
     <h2>איך <span class="grad">זה עובד</span></h2>
-    <div class="steps">
-      <div class="step"><b>1</b><h3>שולחים רעיון</h3><p class="sub">מספרים לי מה אתם מדמיינים, גם אם זה רק בכמה מילים.</p></div>
-      <div class="step"><b>2</b><h3>נבדוק יחד אם ואיך זה אפשרי</h3><p class="sub">חושבים על הדרך הנכונה לבנות את זה.</p></div>
-      <div class="step"><b>3</b><h3>פיתוח ובדיקות</h3><p class="sub">בונים, בודקים ומשפרים עד שזה עובד כמו שצריך.</p></div>
-      <div class="step"><b>4</b><h3>מסירה</h3><p class="sub">הכלי מוכן ועובר לידיים שלכם.</p></div>
+    <div class="steps"><div class="track" aria-hidden="true"><i></i></div>
+      <div class="step reveal"><b>1</b><h3>שולחים רעיון</h3><p class="sub">מספרים לי מה אתם מדמיינים, גם אם זה רק בכמה מילים.</p></div>
+      <div class="step reveal"><b>2</b><h3>נבדוק יחד אם ואיך זה אפשרי</h3><p class="sub">חושבים על הדרך הנכונה לבנות את זה.</p></div>
+      <div class="step reveal"><b>3</b><h3>פיתוח ובדיקות</h3><p class="sub">בונים, בודקים ומשפרים עד שזה עובד כמו שצריך.</p></div>
+      <div class="step reveal"><b>4</b><h3>מסירה</h3><p class="sub">הכלי מוכן ועובר לידיים שלכם.</p></div>
     </div>
   </section>
 
   <section class="band about" id="about">
-    <div>
+    <div class="reveal">
       <h2>קצת <span class="grad">עליי</span></h2>
       <p>אני מתכנן ומפתח מערכות שמשלבות בינה מלאכותית, תשתיות ענן וממשקי תקשורת לכדי פתרון אחד שלם, מהרעיון ועד מוצר שעובד בשטח.</p>
       <p>אני מפתח בעזרת כלי AI מתקדמים, וכך הופך רעיונות למערכות עובדות במהירות ובגמישות. ההתמחות שלי היא להנגיש טכנולוגיה מתקדמת לכל אדם, גם למי שאין לו גישה למחשב או לסמארטפון.</p>
@@ -162,13 +232,25 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
         <span>פיתוח עם סוכני AI ובניית סקילים</span>
         <span>מחקר קושחה וחומרה במכשירים ניידים</span>
         <span>תוספי דפדפן וכלי עבודה</span>
+        <span>בניית סוכני AI ושליטה בהם מהטלפון</span>
         <span>אפליקציות ופתרונות לפי דרישה</span>
       </div>
     </div>
   </section>
 
+  <section class="band" id="faq">
+    <h2>שאלות <span class="grad">נפוצות</span></h2>
+    <div class="faq">
+      <details class="reveal"><summary>אני לא מבין בטכנולוגיה. אפשר בכל זאת לפנות?</summary><p>בהחלט. מספיק לתאר במילים פשוטות מה הבעיה ומה היית רוצה שיקרה. את החלק הטכני נחשוב יחד.</p></details>
+      <details class="reveal"><summary>מה קורה אחרי שאני שולח רעיון?</summary><p>הרעיון מגיע ישירות אליי. אני קורא אותו, חוזר אליך במייל, ונבדוק יחד אם ואיך אפשר לבנות אותו.</p></details>
+      <details class="reveal"><summary>כמה זה עולה?</summary><p>זה תלוי בהיקף ובמורכבות. אחרי שנבין את הרעיון אפשר לדבר על זה, בלי התחייבות מראש.</p></details>
+      <details class="reveal"><summary>כמה זמן לוקח לבנות?</summary><p>תלוי במה שבונים. כלי פשוט יכול להיות מוכן מהר, ומערכת מורכבת לוקחת יותר זמן. נדע להעריך אחרי שנבין את הרעיון.</p></details>
+      <details class="reveal"><summary>הרעיון שלי יתפרסם באתר?</summary><p>לא. הטופס שולח את הרעיון ישירות למייל שלי, והוא לא מופיע בשום מקום באתר.</p></details>
+    </div>
+  </section>
+
   <section class="band" id="idea">
-    <div class="formwrap">
+    <div class="formwrap reveal">
       <h2>אז מה הרעיון שלך?<br><span class="grad">בוא נהפוך אותו למציאות.</span></h2>
       <p class="sub">ספר לי מה אתה מדמיין, ואחזור אליך במייל.</p>
       <form id="f" novalidate>
@@ -180,6 +262,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
             <option>עוד לא יודע</option>
             <option>מערכת טלפונית חכמה</option>
             <option>עוזר AI מותאם אישית</option>
+            <option>סוכן AI בשליטה מהטלפון</option>
             <option>אוטומציות וחיבורים בין מערכות</option>
             <option>תוסף דפדפן</option>
             <option>כלי רשת או אפליקציה</option>
@@ -282,6 +365,33 @@ function eraseAll(){ target=0; }
 setInterval(()=>{ if(shown<target) shown++; else if(shown>target) shown--; renderName(); },70);
 
 document.fonts.load('800 18px Rubik').finally(()=>{ renderName(); if(reduce){ paint(L.length-1,999,false); stat.className='done'; stat.textContent='✓ build succeeded'; shown=target=12; } else cycle(); });
+
+/* ---- rotating word in the headline ---- */
+const rot=document.getElementById('rot'), WORDS=['לפיתוח','למערכת','לאוטומציה','למציאות'];
+if(!reduce){ let wi=0;
+  (async function loop(){ for(;;){ await wait(2600);
+    const w=WORDS[wi]; for(let k=w.length;k>=0;k--){ rot.textContent=w.slice(0,k); await wait(45); }
+    wi=(wi+1)%WORDS.length; const n=WORDS[wi]; for(let k=1;k<=n.length;k++){ rot.textContent=n.slice(0,k); await wait(85); }
+  }})();
+}
+
+/* ---- reveal on scroll ---- */
+const rv=document.querySelectorAll('.reveal');
+if(reduce||!('IntersectionObserver' in window)) rv.forEach(e=>e.classList.add('in'));
+else { const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const sib=[...e.target.parentElement.children].filter(x=>x.classList.contains('reveal')); e.target.style.transitionDelay=(sib.indexOf(e.target)*90)+'ms'; e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15}); rv.forEach(e=>io.observe(e)); }
+
+/* ---- card spotlight + tilt ---- */
+if(!reduce && matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('mousemove',e=>{ const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--mx',x*100+'%'); c.style.setProperty('--my',y*100+'%');
+      c.style.transform=`perspective(800px) rotateX(${(.5-y)*6}deg) rotateY(${(x-.5)*8}deg) translateY(-4px)`; });
+    c.addEventListener('mouseleave',()=>{ c.style.transform=''; });
+  });
+}
+
+/* ---- tech strip: duplicate for a seamless loop ---- */
+const mq=document.getElementById('mq'); if(mq) mq.parentElement.appendChild(mq.cloneNode(true)).setAttribute('aria-hidden','true');
 
 /* ---- idea form: sent straight to email ---- */
 const f=document.getElementById('f'), st=document.getElementById('status'), btn=document.getElementById('send');
