@@ -260,10 +260,10 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--mute);font-
 
   <section class="band" id="demo">
     <h2>ככה זה <span class="grad">נשמע בטלפון</span></h2>
-    <p class="sub">מחייגים, שואלים בקול, ומקבלים תשובה. בלי אפליקציה ובלי מסך חכם.</p>
+    <p class="sub">מנהלים סוכן AI בשיחת טלפון: הוא קורא, מסכם, עונה ופועל בשבילך. בלי אפליקציה ובלי מסך חכם.</p>
     <div class="demo">
       <div class="phone" aria-hidden="true">
-        <div class="scr"><div class="nm">עוזר AI</div><div class="tm" id="ctm">00:00</div><div class="wav" id="wav"></div><div id="cst">מחייג...</div></div>
+        <div class="scr"><div class="nm">סוכן AI</div><div class="tm" id="ctm">00:00</div><div class="wav" id="wav"></div><div id="cst">מחייג...</div></div>
         <div class="keys" id="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>*</span><span>0</span><span>#</span></div>
       </div>
       <div>
@@ -538,16 +538,17 @@ const chat=document.getElementById('chat'), wav=document.getElementById('wav'), 
 for(let i=0;i<9;i++) wav.appendChild(document.createElement('i'));
 let hebDate=''; try{ hebDate=new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',month:'long'}).format(new Date()); }catch(_){}
 const SCRIPT=[
-  ['u','תזכיר לי מחר בשמונה בבוקר להתקשר לחשמלאי.'],
-  ['a','בסדר. קבעתי לך תזכורת למחר בשמונה בבוקר: להתקשר לחשמלאי. אצלצל אליך בזמן.'],
-  ...(hebDate?[['u','מה התאריך העברי היום?'],['a',`היום ${hebDate}.`]]:[]),
-  ['u','יש לי מיילים חדשים?'],
-  ['a','הגיעו שלושה מיילים חדשים. הראשון מהמשרד, על הפגישה של מחר. להקריא לך אותו?']
+  ['u','תעבור על המיילים שנכנסו היום ותגיד לי רק מה דחוף.'],
+  ['a','עברתי על 14 מיילים חדשים. שניים דחופים: הצעת מחיר שמחכה לאישור עד הצהריים, ובקשה להזיז את הפגישה של יום שלישי. לטפל בהם?'],
+  ['u','תאשר את ההצעה, ותציע להם לדחות את הפגישה לרביעי בעשר.'],
+  ['a','בוצע. שלחתי אישור על הצעת המחיר והצעתי את יום רביעי בעשר. אעדכן אותך ברגע שיענו.'],
+  ['u','ותפעיל את הסוכן שעוקב אחרי הזמנות חדשות.'],
+  ['a','הסוכן פעיל. כל הזמנה חדשה תירשם אוטומטית, הלקוח יקבל אישור מיידי, ואני אצלצל אליך על כל הזמנה חריגה.']
 ];
 let speaking=false, secs=0, callOn=false;
 setInterval(()=>{ wav.querySelectorAll('i').forEach(b=>b.style.height=(speaking?6+Math.random()*24:6)+'px'); },120);
 setInterval(()=>{ if(callOn){ secs++; ctm.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0'); } },1000);
-function bubble(who,html){ const m=document.createElement('div'); m.className='msg '+who; m.innerHTML=`<small>${who==='u'?'מתקשר':'עוזר AI'}</small>`+html; chat.appendChild(m); requestAnimationFrame(()=>m.classList.add('in')); return m; }
+function bubble(who,html){ const m=document.createElement('div'); m.className='msg '+who; m.innerHTML=`<small>${who==='u'?'אתה':'סוכן AI'}</small>`+html; chat.appendChild(m); requestAnimationFrame(()=>m.classList.add('in')); return m; }
 async function runDemo(){
   for(;;){
     chat.innerHTML=''; secs=0; ctm.textContent='00:00'; cst.textContent='מחייג...'; callOn=false;
@@ -555,8 +556,8 @@ async function runDemo(){
     for(const k of [0,4]){ keys[k].classList.add('hit'); await wait(250); keys[k].classList.remove('hit'); await wait(150); }
     for(const [who,text] of SCRIPT){
       if(who==='a'){ const t=bubble('a','<span class="dots"><i></i><i></i><i></i></span>'); cst.textContent='חושב...'; await wait(1100);
-        t.innerHTML=`<small>עוזר AI</small>${esc(text)}`; speaking=true; cst.textContent='מקריא תשובה'; await wait(1800+text.length*35); speaking=false; cst.textContent='בשיחה'; }
-      else { cst.textContent='מקשיב...'; speaking=true; bubble('u',esc(text)); await wait(1400+text.length*25); speaking=false; }
+        t.innerHTML=`<small>סוכן AI</small>${esc(text)}`; speaking=true; cst.textContent='מקריא תשובה'; await wait(1500+text.length*28); speaking=false; cst.textContent='בשיחה'; }
+      else { cst.textContent='מקשיב...'; speaking=true; bubble('u',esc(text)); await wait(1200+text.length*22); speaking=false; }
       await wait(500);
     }
     cst.textContent='השיחה הסתיימה'; callOn=false; await wait(3500);
