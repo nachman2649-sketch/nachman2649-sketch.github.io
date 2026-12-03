@@ -939,33 +939,29 @@ applyLang();
 
 /* ---- idea form: sent straight to email ---- */
 const f=document.getElementById('f'), st=document.getElementById('status'), btn=document.getElementById('send');
-f.addEventListener('submit',async e=>{
+f.addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
   if(!v('name')||!v('ideaTxt')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){
     st.className='status err'; st.textContent=tr('נא למלא שם, מייל תקין ותיאור של הרעיון.','Please fill in a name, a valid email and a description of the idea.'); return;
   }
   if(f._honey.value) return;
-  btn.disabled=true; btn.textContent=tr('שולח...','Sending...'); st.className='status'; st.textContent=''; document.getElementById('fallback').hidden=true;
-  const ctl=new AbortController(); const tmo=setTimeout(()=>ctl.abort(),120000);
-  const slow=setTimeout(()=>{ st.className='status'; st.textContent=tr('שולח... אצל חלק מהחיבורים זה לוקח עד דקה, אין צורך לשלוח שוב.','Sending... on some connections this takes up to a minute, no need to resend.'); },6000);
-  try{
-    const to=atob('bW9jLmxpYW1nQDk0NjJuYW1oY2Fu').split('').reverse().join('');
-    const res=await fetch('https://formsubmit.co/ajax/'+to,{signal:ctl.signal,method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({'שם':v('name'),'מייל':v('email'),'טלפון':v('phone'),'תחום':v('topic'),'הרעיון':v('ideaTxt'),
-        _subject:'רעיון חדש מהאתר: '+v('topic'),_replyto:v('email'),_template:'table',_captcha:'false'})});
-    const j=await res.json().catch(()=>({}));
-    if(!res.ok||j.success==='false'||j.success===false) throw new Error();
-    clearTimeout(slow); document.getElementById('fallback').hidden=true;
-    f.reset(); st.className='status ok'; st.textContent=tr('הרעיון נשלח! אחזור אליך במייל בהקדם.','Your idea was sent! I\'ll get back to you by email soon.'); celebrate();
-  }catch(_){
-    st.className='status err'; st.textContent=tr('השליחה מהדפדפן לא עברה (ייתכן שהחיבור שלך חוסם אותה). אפשר לשלוח את אותה פנייה במייל בלחיצה אחת:',"Sending from the browser didn't go through (your connection may be blocking it). You can send the same message by email in one click:");
-    const to2=atob('bW9jLmxpYW1nQDk0NjJuYW1oY2Fu').split('').reverse().join('');
-    const body=`${tr('שם','Name')}: ${v('name')}\n${tr('מייל','Email')}: ${v('email')}\n${tr('טלפון','Phone')}: ${v('phone')}\n${tr('תחום','Area')}: ${v('topic')}\n\n${v('ideaTxt')}`;
-    const mb=document.getElementById('mailBtn'); mb.href='mailto:'+to2+'?subject='+encodeURIComponent(tr('רעיון חדש מהאתר','New idea from the website'))+'&body='+encodeURIComponent(body);
+  // keep a copy, confirm right away, and send in the background
+  const d={name:v('name'),email:v('email'),phone:v('phone'),topic:v('topic'),idea:v('ideaTxt')};
+  document.getElementById('fallback').hidden=true;
+  f.reset(); st.className='status ok'; st.textContent=tr('הרעיון נשלח! אחזור אליך במייל בהקדם.','Your idea was sent! I\'ll get back to you by email soon.'); celebrate();
+  const to=atob('bW9jLmxpYW1nQDk0NjJuYW1oY2Fu').split('').reverse().join('');
+  fetch('https://formsubmit.co/ajax/'+to,{method:'POST',keepalive:true,
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({'שם':d.name,'מייל':d.email,'טלפון':d.phone,'תחום':d.topic,'הרעיון':d.idea,
+      _subject:'רעיון חדש מהאתר: '+d.topic,_replyto:d.email,_template:'table',_captcha:'false'})})
+  .then(async res=>{ const j=await res.json().catch(()=>({})); if(!res.ok||j.success==='false'||j.success===false) throw new Error(); })
+  .catch(()=>{
+    st.className='status err'; st.textContent=tr('אופס, נראה שהשליחה לא הושלמה. אפשר לשלוח את אותה פנייה במייל בלחיצה אחת:',"Oops, it looks like sending didn't complete. You can send the same message by email in one click:");
+    const body=`${tr('שם','Name')}: ${d.name}\n${tr('מייל','Email')}: ${d.email}\n${tr('טלפון','Phone')}: ${d.phone}\n${tr('תחום','Area')}: ${d.topic}\n\n${d.idea}`;
+    const mb=document.getElementById('mailBtn'); mb.href='mailto:'+to+'?subject='+encodeURIComponent(tr('רעיון חדש מהאתר','New idea from the website'))+'&body='+encodeURIComponent(body);
     mb.textContent=tr('שלח במייל במקום ←','Send by email instead →'); document.getElementById('fallback').hidden=false;
-  }finally{ clearTimeout(tmo); clearTimeout(slow); btn.disabled=false; btn.textContent=tr('שלח רעיון','Send idea'); }
+  });
 });
 }
 </script>
